@@ -1,0 +1,14 @@
+{
+  "id": "web23",
+  "number": 23,
+  "code": "23",
+  "title": "Archivo Fotográfico",
+  "category": "Diseño",
+  "status": "wip",
+  "description": "Espacio modular web23 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "diseño",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

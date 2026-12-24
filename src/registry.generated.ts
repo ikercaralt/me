@@ -7,20 +7,175 @@ export interface WebRegistryEntry {
   load?: () => Promise<{ default: ComponentType }>;
 }
 
-export const WEB_REGISTRY: WebRegistryEntry[] = [];
+export const WEB_REGISTRY: WebRegistryEntry[] = [
+  {
+    meta: {"id":"web1","number":1,"code":"01","title":"Panel Central","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web1 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-01-01","entryPath":"./web1/src/index.tsx"},
+    load: () => import('../web1/src/index'),
+  },
+  {
+    meta: {"id":"web2","number":2,"code":"02","title":"Sistema Tipográfico","category":"Editorial","status":"active","mode":"react","description":"Espacio modular web2 estructurado dentro del sistema monocromático.","tags":["editorial","react"],"updatedAt":"2026-12-24","entryPath":"./web2/src/index.tsx"},
+    load: () => import('../web2/src/index'),
+  },
+  {
+    meta: {"id":"web3","number":3,"code":"03","title":"Archivo Editorial","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web3 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web3/src/index.tsx"},
+    load: () => import('../web3/src/index'),
+  },
+  {
+    meta: {"id":"web4","number":4,"code":"04","title":"Índice de Datos","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web4 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web4/src/index.tsx"},
+    load: () => import('../web4/src/index'),
+  },
+  {
+    meta: {"id":"web5","number":5,"code":"05","title":"Notas Estructuradas","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web5 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web5/src/index.tsx"},
+    load: () => import('../web5/src/index'),
+  },
+  {
+    meta: {"id":"web6","number":6,"code":"06","title":"Calendario Operativo","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web6 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web6/src/index.tsx"},
+    load: () => import('../web6/src/index'),
+  },
+  {
+    meta: {"id":"web7","number":7,"code":"07","title":"Catálogo Visual","category":"Diseño","status":"wip","mode":"react","description":"Espacio modular web7 estructurado dentro del sistema monocromático.","tags":["diseño","react"],"updatedAt":"2026-12-24","entryPath":"./web7/src/index.tsx"},
+    load: () => import('../web7/src/index'),
+  },
+  {
+    meta: {"id":"web8","number":8,"code":"08","title":"Monitor de Tareas","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web8 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web8/src/index.tsx"},
+    load: () => import('../web8/src/index'),
+  },
+  {
+    meta: {"id":"web9","number":9,"code":"09","title":"Base de Conocimiento","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web9 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-12-24","entryPath":"./web9/src/index.tsx"},
+    load: () => import('../web9/src/index'),
+  },
+  {
+    meta: {"id":"web10","number":10,"code":"10","title":"Laboratorio Grid","category":"Editorial","status":"active","mode":"react","description":"Espacio modular web10 estructurado dentro del sistema monocromático.","tags":["editorial","react"],"updatedAt":"2026-12-24","entryPath":"./web10/src/index.tsx"},
+    load: () => import('../web10/src/index'),
+  },
+  {
+    meta: {"id":"web11","number":11,"code":"11","title":"Directorio de Activos","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web11 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web11/src/index.tsx"},
+    load: () => import('../web11/src/index'),
+  },
+  {
+    meta: {"id":"web12","number":12,"code":"12","title":"Control de Versiones","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web12 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web12/src/index.tsx"},
+    load: () => import('../web12/src/index'),
+  },
+  {
+    meta: {"id":"web13","number":13,"code":"13","title":"Plantillas Suizas","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web13 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web13/src/index.tsx"},
+    load: () => import('../web13/src/index'),
+  },
+  {
+    meta: {"id":"web14","number":14,"code":"14","title":"Mapa de Procesos","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web14 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web14/src/index.tsx"},
+    load: () => import('../web14/src/index'),
+  },
+  {
+    meta: {"id":"web15","number":15,"code":"15","title":"Bitácora Diaria","category":"Diseño","status":"wip","mode":"react","description":"Espacio modular web15 estructurado dentro del sistema monocromático.","tags":["diseño","react"],"updatedAt":"2026-12-24","entryPath":"./web15/src/index.tsx"},
+    load: () => import('../web15/src/index'),
+  },
+  {
+    meta: {"id":"web16","number":16,"code":"16","title":"Gestor de Proyectos","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web16 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web16/src/index.tsx"},
+    load: () => import('../web16/src/index'),
+  },
+  {
+    meta: {"id":"web17","number":17,"code":"17","title":"Métricas Globales","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web17 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-12-24","entryPath":"./web17/src/index.tsx"},
+    load: () => import('../web17/src/index'),
+  },
+  {
+    meta: {"id":"web18","number":18,"code":"18","title":"Biblioteca UI","category":"Editorial","status":"active","mode":"react","description":"Espacio modular web18 estructurado dentro del sistema monocromático.","tags":["editorial","react"],"updatedAt":"2026-12-24","entryPath":"./web18/src/index.tsx"},
+    load: () => import('../web18/src/index'),
+  },
+  {
+    meta: {"id":"web19","number":19,"code":"19","title":"Documento Técnico","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web19 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web19/src/index.tsx"},
+    load: () => import('../web19/src/index'),
+  },
+  {
+    meta: {"id":"web20","number":20,"code":"20","title":"Tabla de Referencias","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web20 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web20/src/index.tsx"},
+    load: () => import('../web20/src/index'),
+  },
+  {
+    meta: {"id":"web21","number":21,"code":"21","title":"Resumen Ejecutivo","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web21 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web21/src/index.tsx"},
+    load: () => import('../web21/src/index'),
+  },
+  {
+    meta: {"id":"web22","number":22,"code":"22","title":"Estudio de Formas","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web22 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web22/src/index.tsx"},
+    load: () => import('../web22/src/index'),
+  },
+  {
+    meta: {"id":"web23","number":23,"code":"23","title":"Archivo Fotográfico","category":"Diseño","status":"wip","mode":"react","description":"Espacio modular web23 estructurado dentro del sistema monocromático.","tags":["diseño","react"],"updatedAt":"2026-12-24","entryPath":"./web23/src/index.tsx"},
+    load: () => import('../web23/src/index'),
+  },
+  {
+    meta: {"id":"web24","number":24,"code":"24","title":"Flujo de Trabajo","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web24 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web24/src/index.tsx"},
+    load: () => import('../web24/src/index'),
+  },
+  {
+    meta: {"id":"web25","number":25,"code":"25","title":"Registro de Cambios","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web25 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-12-24","entryPath":"./web25/src/index.tsx"},
+    load: () => import('../web25/src/index'),
+  },
+  {
+    meta: {"id":"web26","number":26,"code":"26","title":"Esquema Modular","category":"Editorial","status":"active","mode":"react","description":"Espacio modular web26 estructurado dentro del sistema monocromático.","tags":["editorial","react"],"updatedAt":"2026-12-24","entryPath":"./web26/src/index.tsx"},
+    load: () => import('../web26/src/index'),
+  },
+  {
+    meta: {"id":"web27","number":27,"code":"27","title":"Panel Analítico","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web27 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web27/src/index.tsx"},
+    load: () => import('../web27/src/index'),
+  },
+  {
+    meta: {"id":"web28","number":28,"code":"28","title":"Cuaderno de Campo","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web28 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web28/src/index.tsx"},
+    load: () => import('../web28/src/index'),
+  },
+  {
+    meta: {"id":"web29","number":29,"code":"29","title":"Colección Digital","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web29 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web29/src/index.tsx"},
+    load: () => import('../web29/src/index'),
+  },
+  {
+    meta: {"id":"web30","number":30,"code":"30","title":"Cronograma Anual","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web30 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web30/src/index.tsx"},
+    load: () => import('../web30/src/index'),
+  },
+  {
+    meta: {"id":"web31","number":31,"code":"31","title":"Índice de Fuentes","category":"Diseño","status":"wip","mode":"react","description":"Espacio modular web31 estructurado dentro del sistema monocromático.","tags":["diseño","react"],"updatedAt":"2026-12-24","entryPath":"./web31/src/index.tsx"},
+    load: () => import('../web31/src/index'),
+  },
+  {
+    meta: {"id":"web32","number":32,"code":"32","title":"Matriz de Decisiones","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web32 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web32/src/index.tsx"},
+    load: () => import('../web32/src/index'),
+  },
+  {
+    meta: {"id":"web33","number":33,"code":"33","title":"Repositorio Interno","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web33 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-12-24","entryPath":"./web33/src/index.tsx"},
+    load: () => import('../web33/src/index'),
+  },
+  {
+    meta: {"id":"web34","number":34,"code":"34","title":"Guía de Estilo","category":"Editorial","status":"active","mode":"react","description":"Espacio modular web34 estructurado dentro del sistema monocromático.","tags":["editorial","react"],"updatedAt":"2026-12-24","entryPath":"./web34/src/index.tsx"},
+    load: () => import('../web34/src/index'),
+  },
+  {
+    meta: {"id":"web35","number":35,"code":"35","title":"Módulo de Búsqueda","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web35 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web35/src/index.tsx"},
+    load: () => import('../web35/src/index'),
+  },
+  {
+    meta: {"id":"web36","number":36,"code":"36","title":"Inventario Técnico","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web36 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web36/src/index.tsx"},
+    load: () => import('../web36/src/index'),
+  },
+  {
+    meta: {"id":"web37","number":37,"code":"37","title":"Portal de Recursos","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web37 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web37/src/index.tsx"},
+    load: () => import('../web37/src/index'),
+  },
+  {
+    meta: {"id":"web38","number":38,"code":"38","title":"Laboratorio de Ideas","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web38 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web38/src/index.tsx"},
+    load: () => import('../web38/src/index'),
+  },
+  {
+    meta: {"id":"web39","number":39,"code":"39","title":"Síntesis de Datos","category":"Diseño","status":"wip","mode":"react","description":"Espacio modular web39 estructurado dentro del sistema monocromático.","tags":["diseño","react"],"updatedAt":"2026-12-24","entryPath":"./web39/src/index.tsx"},
+    load: () => import('../web39/src/index'),
+  },
+  {
+    meta: {"id":"web40","number":40,"code":"40","title":"Archivo Maestro","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web40 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web40/src/index.tsx"},
+    load: () => import('../web40/src/index'),
+  },
+];
 
 export const WEB_MAP = new Map<string, WebRegistryEntry>(
   WEB_REGISTRY.map((entry) => [entry.meta.id, entry])
 );
 
-export const WEB_CATEGORIES: string[] = [];
+export const WEB_CATEGORIES = Array.from(
+  new Set(WEB_REGISTRY.map((entry) => entry.meta.category))
+).sort((a, b) => a.localeCompare(b, "es"));
 
-export const REGISTRY_STATS = {
-  total: 0,
-  active: 0,
-  wip: 0,
-  draft: 0,
-  react: 0,
-  static: 0,
-  placeholder: 0,
-};
+export const REGISTRY_STATS = {"total":40,"active":20,"wip":10,"draft":10,"react":40,"static":0,"placeholder":0};

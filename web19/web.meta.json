@@ -1,0 +1,14 @@
+{
+  "id": "web19",
+  "number": 19,
+  "code": "19",
+  "title": "Documento Técnico",
+  "category": "Datos",
+  "status": "wip",
+  "description": "Espacio modular web19 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "datos",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

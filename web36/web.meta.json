@@ -1,0 +1,14 @@
+{
+  "id": "web36",
+  "number": 36,
+  "code": "36",
+  "title": "Inventario Técnico",
+  "category": "Herramientas",
+  "status": "draft",
+  "description": "Espacio modular web36 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "herramientas",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

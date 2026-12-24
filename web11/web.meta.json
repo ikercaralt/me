@@ -1,0 +1,14 @@
+{
+  "id": "web11",
+  "number": 11,
+  "code": "11",
+  "title": "Directorio de Activos",
+  "category": "Datos",
+  "status": "wip",
+  "description": "Espacio modular web11 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "datos",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

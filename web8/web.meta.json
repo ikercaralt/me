@@ -1,0 +1,14 @@
+{
+  "id": "web8",
+  "number": 8,
+  "code": "08",
+  "title": "Monitor de Tareas",
+  "category": "Operaciones",
+  "status": "draft",
+  "description": "Espacio modular web8 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "operaciones",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

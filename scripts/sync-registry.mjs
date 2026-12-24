@@ -168,7 +168,8 @@ function writeRegistry(entries) {
     ...entries.map(({ folder, reactEntry, meta }) => {
       const serialized = JSON.stringify(meta);
       if (reactEntry) {
-        return `  {\n    meta: ${serialized},\n    load: () => import('../${folder}/${reactEntry}'),\n  },`;
+        const importPath = reactEntry.replace(/\.(tsx|jsx)$/, '');
+        return `  {\n    meta: ${serialized},\n    load: () => import('../${folder}/${importPath}'),\n  },`;
       }
       return `  {\n    meta: ${serialized},\n  },`;
     }),

@@ -1,0 +1,14 @@
+{
+  "id": "web6",
+  "number": 6,
+  "code": "06",
+  "title": "Calendario Operativo",
+  "category": "Laboratorio",
+  "status": "active",
+  "description": "Espacio modular web6 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "laboratorio",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

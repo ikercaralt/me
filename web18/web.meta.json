@@ -1,0 +1,14 @@
+{
+  "id": "web18",
+  "number": 18,
+  "code": "18",
+  "title": "Biblioteca UI",
+  "category": "Editorial",
+  "status": "active",
+  "description": "Espacio modular web18 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "editorial",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

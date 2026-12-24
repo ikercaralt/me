@@ -1,0 +1,14 @@
+{
+  "id": "web12",
+  "number": 12,
+  "code": "12",
+  "title": "Control de Versiones",
+  "category": "Herramientas",
+  "status": "draft",
+  "description": "Espacio modular web12 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "herramientas",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

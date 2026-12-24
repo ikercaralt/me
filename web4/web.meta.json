@@ -1,0 +1,14 @@
+{
+  "id": "web4",
+  "number": 4,
+  "code": "04",
+  "title": "Índice de Datos",
+  "category": "Herramientas",
+  "status": "draft",
+  "description": "Espacio modular web4 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "herramientas",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

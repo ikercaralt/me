@@ -1,0 +1,14 @@
+{
+  "id": "web40",
+  "number": 40,
+  "code": "40",
+  "title": "Archivo Maestro",
+  "category": "Operaciones",
+  "status": "draft",
+  "description": "Espacio modular web40 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "operaciones",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

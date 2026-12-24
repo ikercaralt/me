@@ -1,0 +1,14 @@
+{
+  "id": "web39",
+  "number": 39,
+  "code": "39",
+  "title": "Síntesis de Datos",
+  "category": "Diseño",
+  "status": "wip",
+  "description": "Espacio modular web39 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "diseño",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "web34",
+  "number": 34,
+  "code": "34",
+  "title": "Guía de Estilo",
+  "category": "Editorial",
+  "status": "active",
+  "description": "Espacio modular web34 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "editorial",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "web31",
+  "number": 31,
+  "code": "31",
+  "title": "Índice de Fuentes",
+  "category": "Diseño",
+  "status": "wip",
+  "description": "Espacio modular web31 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "diseño",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

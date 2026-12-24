@@ -1,0 +1,14 @@
+{
+  "id": "web17",
+  "number": 17,
+  "code": "17",
+  "title": "Métricas Globales",
+  "category": "Sistemas",
+  "status": "active",
+  "description": "Espacio modular web17 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "sistemas",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

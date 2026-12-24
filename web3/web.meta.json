@@ -1,0 +1,14 @@
+{
+  "id": "web3",
+  "number": 3,
+  "code": "03",
+  "title": "Archivo Editorial",
+  "category": "Datos",
+  "status": "wip",
+  "description": "Espacio modular web3 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "datos",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

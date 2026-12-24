@@ -1,0 +1,14 @@
+{
+  "id": "web7",
+  "number": 7,
+  "code": "07",
+  "title": "Catálogo Visual",
+  "category": "Diseño",
+  "status": "wip",
+  "description": "Espacio modular web7 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "diseño",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "web15",
+  "number": 15,
+  "code": "15",
+  "title": "Bitácora Diaria",
+  "category": "Diseño",
+  "status": "wip",
+  "description": "Espacio modular web15 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "diseño",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

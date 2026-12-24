@@ -1,0 +1,14 @@
+{
+  "id": "web5",
+  "number": 5,
+  "code": "05",
+  "title": "Notas Estructuradas",
+  "category": "Archivo",
+  "status": "active",
+  "description": "Espacio modular web5 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "archivo",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

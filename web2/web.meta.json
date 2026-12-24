@@ -1,0 +1,14 @@
+{
+  "id": "web2",
+  "number": 2,
+  "code": "02",
+  "title": "Sistema Tipográfico",
+  "category": "Editorial",
+  "status": "active",
+  "description": "Espacio modular web2 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "editorial",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}

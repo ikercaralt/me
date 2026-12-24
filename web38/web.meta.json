@@ -1,0 +1,14 @@
+{
+  "id": "web38",
+  "number": 38,
+  "code": "38",
+  "title": "Laboratorio de Ideas",
+  "category": "Laboratorio",
+  "status": "active",
+  "description": "Espacio modular web38 estructurado dentro del sistema monocromático.",
+  "tags": [
+    "laboratorio",
+    "react"
+  ],
+  "updatedAt": "2026-12-24"
+}
