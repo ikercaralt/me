@@ -14,6 +14,16 @@
 [![Vite](https://img.shields.io/badge/Vite-5-0a0a0a?style=flat-square&labelColor=181818&color=8c8c8c)](https://vite.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0a0a0a?style=flat-square&labelColor=181818&color=595959)](./LICENSE)
 
+<p>
+  <img src="https://img.shields.io/badge/HTML5-e86a33?style=flat-square&logo=html5&logoColor=0e1116" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-5d98e8?style=flat-square&logo=css3&logoColor=0e1116" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-e4b04a?style=flat-square&logo=javascript&logoColor=0e1116" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/TypeScript-5d98e8?style=flat-square&logo=typescript&logoColor=0e1116" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/React-35b59a?style=flat-square&logo=react&logoColor=0e1116" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-9bb55b?style=flat-square&logo=vite&logoColor=0e1116" alt="Vite" />
+  <img src="https://img.shields.io/badge/Three.js-eceae3?style=flat-square&logo=threedotjs&logoColor=0e1116" alt="Three.js" />
+</p>
+
 **Arquitectura web modular con estética Notion Suizo en negro y grises, autodetección automática de módulos y despliegue continuo en GitHub Pages.**
 
 [Abrir en vivo](https://ikercaralt.github.io/me/) · [Módulos](#módulos-activos) · [Arquitectura](#arquitectura) · [Contribuir](./CONTRIBUTING.md) · [Seguridad](./SECURITY.md)
