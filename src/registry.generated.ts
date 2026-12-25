@@ -21,7 +21,7 @@ export const WEB_REGISTRY: WebRegistryEntry[] = [
     load: () => import('../web3/src/index'),
   },
   {
-    meta: {"id":"web4","number":4,"code":"04","title":"Índice de Datos","category":"Herramientas","status":"draft","mode":"react","description":"Espacio modular web4 estructurado dentro del sistema monocromático.","tags":["herramientas","react"],"updatedAt":"2026-12-24","entryPath":"./web4/src/index.tsx"},
+    meta: {"id":"web4","number":4,"code":"04","title":"Dev Workbench","category":"Datos","status":"active","mode":"react","description":"Suite de ingeniería: JSON/TypeScript/CSV, Regex Tester, Grid/Flex Lab, Base64/SHA-256, Conversor CSS/Color y chuletero HTTP/TS.","tags":["json","regex","css","typescript","http"],"updatedAt":"2026-12-25","entryPath":"./web4/src/index.tsx"},
     load: () => import('../web4/src/index'),
   },
   {
@@ -178,4 +178,4 @@ export const WEB_CATEGORIES = Array.from(
   new Set(WEB_REGISTRY.map((entry) => entry.meta.category))
 ).sort((a, b) => a.localeCompare(b, "es"));
 
-export const REGISTRY_STATS = {"total":40,"active":21,"wip":9,"draft":10,"react":40,"static":0,"placeholder":0};
+export const REGISTRY_STATS = {"total":40,"active":22,"wip":9,"draft":9,"react":40,"static":0,"placeholder":0};

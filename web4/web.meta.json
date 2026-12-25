@@ -2,13 +2,10 @@
   "id": "web4",
   "number": 4,
   "code": "04",
-  "title": "Índice de Datos",
-  "category": "Herramientas",
-  "status": "draft",
-  "description": "Espacio modular web4 estructurado dentro del sistema monocromático.",
-  "tags": [
-    "herramientas",
-    "react"
-  ],
-  "updatedAt": "2026-12-24"
+  "title": "Dev Workbench",
+  "category": "Datos",
+  "status": "active",
+  "description": "Suite de ingeniería: JSON/TypeScript/CSV, Regex Tester, Grid/Flex Lab, Base64/SHA-256, Conversor CSS/Color y chuletero HTTP/TS.",
+  "tags": ["json", "regex", "css", "typescript", "http"],
+  "updatedAt": "2026-12-25"
 }
