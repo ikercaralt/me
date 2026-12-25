@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "scaffold": "node scripts/scaffold.mjs",
+    "sync": "node scripts/sync-registry.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build && node scripts/copy-static.mjs"
   },
