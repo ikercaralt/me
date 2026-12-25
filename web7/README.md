@@ -1,6 +1,3 @@
-# 07 — Catálogo Visual
+# 07 — Lab Automática & Robótica
 
-- ID: `web7`
-- Categoría: Diseño
-- Estado: wip
-- Modo: react
+Página independiente en modo estático HTML con cinco simuladores interactivos y enlaces de anclaje con apertura en pestaña nueva (#pid, #cinematica, #scada, #vision, #senales).
