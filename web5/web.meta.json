@@ -2,13 +2,10 @@
   "id": "web5",
   "number": 5,
   "code": "05",
-  "title": "Notas Estructuradas",
-  "category": "Archivo",
+  "title": "Codex de Ingeniería",
+  "category": "Laboratorio",
   "status": "active",
-  "description": "Espacio modular web5 estructurado dentro del sistema monocromático.",
-  "tags": [
-    "archivo",
-    "react"
-  ],
-  "updatedAt": "2026-12-24"
+  "description": "Enciclopedia técnica optimizada de JavaScript, TypeScript, C++, Java, Python y GitHub con comparador, quiz, roadmap y cuaderno propio.",
+  "tags": ["javascript", "typescript", "cpp", "java", "python", "github"],
+  "updatedAt": "2026-12-25"
 }

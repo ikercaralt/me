@@ -25,7 +25,7 @@ export const WEB_REGISTRY: WebRegistryEntry[] = [
     load: () => import('../web4/src/index'),
   },
   {
-    meta: {"id":"web5","number":5,"code":"05","title":"Notas Estructuradas","category":"Archivo","status":"active","mode":"react","description":"Espacio modular web5 estructurado dentro del sistema monocromático.","tags":["archivo","react"],"updatedAt":"2026-12-24","entryPath":"./web5/src/index.tsx"},
+    meta: {"id":"web5","number":5,"code":"05","title":"Codex de Ingeniería","category":"Laboratorio","status":"active","mode":"react","description":"Enciclopedia técnica optimizada de JavaScript, TypeScript, C++, Java, Python y GitHub con comparador, quiz, roadmap y cuaderno propio.","tags":["javascript","typescript","cpp","java","python","github"],"updatedAt":"2026-12-25","entryPath":"./web5/src/index.tsx"},
     load: () => import('../web5/src/index'),
   },
   {

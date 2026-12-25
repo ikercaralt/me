@@ -1,6 +1,3 @@
-# 05 — Notas Estructuradas
+# 05 — Codex de Ingeniería
 
-- ID: `web5`
-- Categoría: Archivo
-- Estado: active
-- Modo: react
+Base técnica profunda y optimizada para JavaScript, TypeScript, C++, Java, Python y GitHub. Incluye guías con trampas frecuentes, comparador de sintaxis entre lenguajes, entrenador quiz, hoja de ruta, recursos oficiales y cuaderno persistente en localStorage.
