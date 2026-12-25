@@ -29,7 +29,7 @@ export const WEB_REGISTRY: WebRegistryEntry[] = [
     load: () => import('../web5/src/index'),
   },
   {
-    meta: {"id":"web6","number":6,"code":"06","title":"Calendario Operativo","category":"Laboratorio","status":"active","mode":"react","description":"Espacio modular web6 estructurado dentro del sistema monocromático.","tags":["laboratorio","react"],"updatedAt":"2026-12-24","entryPath":"./web6/src/index.tsx"},
+    meta: {"id":"web6","number":6,"code":"06","title":"Lab Electrónica & Automática","category":"Laboratorio","status":"active","mode":"react","description":"Suite en negro, grises y blanco neón: Ley de Ohm, divisores, resistencias, RC/RLC con osciloscopio, complemento a 2, puertas lógicas y Arduino/ESP32.","tags":["electronica","automatica","circuitos","digital","arduino","neon"],"updatedAt":"2026-12-25","entryPath":"./web6/src/index.tsx"},
     load: () => import('../web6/src/index'),
   },
   {

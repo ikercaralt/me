@@ -1,101 +1,85 @@
 .web6-root {
+  --n6-bg: #030303;
+  --n6-panel: #080808;
+  --n6-surface: #0f0f0f;
+  --n6-line: #242424;
+  --n6-line-hi: rgba(255, 255, 255, 0.34);
+  --n6-neon: #ffffff;
+  --n6-muted: #707070;
+  --n6-soft: #b5b5b5;
+  --n6-glow: 0 0 12px rgba(255, 255, 255, 0.22), 0 0 28px rgba(255, 255, 255, 0.08);
+  --n6-text-glow: 0 0 14px rgba(255, 255, 255, 0.45);
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 40px 48px;
-  max-width: 1160px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.web6-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
   gap: 24px;
-  align-items: end;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border-default);
+  padding: 34px 38px 72px;
+  min-height: calc(100vh - var(--topbar-height));
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.07), transparent 42%),
+    radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.05), transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    var(--n6-bg);
+  background-size: auto, auto, 24px 24px, auto;
+  color: var(--n6-neon);
 }
-
-.web6-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 12px;
+.web6-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.web6-header { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; padding-bottom: 22px; border-bottom: 1px solid var(--n6-line-hi); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14); }
+.web6-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--n6-soft); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.web6-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--n6-neon); box-shadow: 0 0 10px #fff, 0 0 20px #fff; }
+.web6-title { font-size: clamp(2rem, 4.5vw, 3.3rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: var(--n6-neon); text-shadow: var(--n6-text-glow); }
+.web6-sub { margin-top: 10px; font-size: 13px; color: var(--n6-soft); max-width: 64ch; line-height: 1.55; }
+.web6-tag-neon { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; border: 1px solid var(--n6-neon); color: var(--n6-neon); box-shadow: var(--n6-glow); white-space: nowrap; }
+.web6-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid var(--n6-line); }
+.web6-tab { height: 34px; padding: 0 13px; border: 1px solid var(--n6-line); border-radius: 2px; background: var(--n6-panel); color: var(--n6-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; transition: all 0.15s ease; }
+.web6-tab:hover { border-color: var(--n6-line-hi); color: var(--n6-neon); }
+.web6-tab.active { background: var(--n6-neon); color: #050505; border-color: var(--n6-neon); box-shadow: var(--n6-glow); font-weight: 600; }
+.web6-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--n6-line); border: 1px solid var(--n6-line-hi); box-shadow: 0 0 24px rgba(255, 255, 255, 0.05); }
+.web6-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--n6-line); border: 1px solid var(--n6-line-hi); }
+.web6-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--n6-line); border: 1px solid var(--n6-line); }
+.web6-pane { background: var(--n6-panel); padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.web6-pane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--n6-line); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--n6-soft); }
+.web6-ctrl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.web6-field { display: flex; flex-direction: column; gap: 6px; }
+.web6-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--n6-muted); }
+.web6-input, .web6-select { height: 36px; width: 100%; padding: 0 11px; background: var(--n6-surface); border: 1px solid var(--n6-line); border-radius: 2px; color: var(--n6-neon); font-family: var(--font-mono); font-size: 12.5px; }
+.web6-input:focus, .web6-select:focus { outline: none; border-color: var(--n6-neon); box-shadow: 0 0 10px rgba(255, 255, 255, 0.25); }
+.web6-range { width: 100%; accent-color: #ffffff; cursor: pointer; }
+.web6-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.web6-btn { height: 30px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--n6-line); border-radius: 2px; background: var(--n6-surface); color: var(--n6-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.web6-btn:hover { border-color: var(--n6-neon); color: var(--n6-neon); }
+.web6-btn.active { background: var(--n6-neon); color: #050505; border-color: var(--n6-neon); box-shadow: var(--n6-glow); font-weight: 600; }
+.web6-kpi { background: var(--n6-bg); padding: 16px; display: flex; flex-direction: column; gap: 5px; }
+.web6-kpi-k { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--n6-muted); }
+.web6-kpi-v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 500; color: var(--n6-neon); text-shadow: 0 0 10px rgba(255, 255, 255, 0.35); }
+.web6-svg-box { background: #020202; border: 1px solid var(--n6-line-hi); padding: 14px; display: grid; place-items: center; box-shadow: inset 0 0 32px rgba(255, 255, 255, 0.04); }
+.web6-note { padding: 10px 12px; border-left: 2px solid var(--n6-neon); background: var(--n6-surface); font-size: 12px; line-height: 1.55; color: var(--n6-soft); }
+.web6-list-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.web6-bits { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.web6-bit { padding: 14px 4px; border: 1px solid var(--n6-line); background: var(--n6-bg); color: var(--n6-muted); display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: var(--font-mono); cursor: pointer; transition: all 0.12s ease; }
+.web6-bit strong { font-size: 20px; font-weight: 500; }
+.web6-bit span { font-size: 9px; letter-spacing: 0.05em; }
+.web6-bit.on { border-color: var(--n6-neon); color: var(--n6-neon); background: #141414; box-shadow: var(--n6-glow); text-shadow: var(--n6-text-glow); }
+.web6-table-wrap { overflow-x: auto; border: 1px solid var(--n6-line); }
+.web6-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; }
+.web6-table th, .web6-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--n6-line); }
+.web6-table th { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--n6-muted); background: var(--n6-bg); }
+.web6-table tr.active-row td { background: var(--n6-neon); color: #050505; font-weight: 600; }
+.web6-led { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; padding: 6px 12px; border: 1px solid var(--n6-line); color: var(--n6-muted); }
+.web6-led.on { border-color: var(--n6-neon); color: var(--n6-neon); box-shadow: var(--n6-glow); text-shadow: var(--n6-text-glow); }
+.web6-led-dot { width: 8px; height: 8px; border-radius: 50%; background: #2c2c2c; }
+.web6-led.on .web6-led-dot { background: #ffffff; box-shadow: 0 0 10px #fff, 0 0 18px #fff; }
+.web6-pre { margin: 0; padding: 12px 14px; background: #040404; border: 1px solid var(--n6-line); font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; color: var(--n6-neon); overflow-x: auto; white-space: pre; }
+.web6-law-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--n6-line); border: 1px solid var(--n6-line); }
+.web6-law { background: var(--n6-bg); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.web6-law span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--n6-muted); }
+.web6-law code { font-family: var(--font-mono); font-size: 12px; color: var(--n6-neon); }
+.web6-lab-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; line-height: 1.55; color: var(--n6-soft); }
+@media (max-width: 960px) {
+  .web6-root { padding: 22px 14px 56px; }
+  .web6-header, .web6-split, .web6-grid-3 { grid-template-columns: 1fr; }
+  .web6-grid-4, .web6-bits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .web6-law-grid, .web6-ctrl-grid { grid-template-columns: 1fr; }
 }
-
-.web6-title {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
-}
-
-.web6-desc {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  max-width: 62ch;
-}
-
-.web6-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border-default);
-  border: 1px solid var(--border-default);
-}
-
-.web6-cell {
-  background: var(--bg-base);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 132px;
-}
-
-.web6-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.web6-value {
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.web6-section {
-  border: 1px solid var(--border-default);
-  background: var(--bg-surface);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.web6-section h2 {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.web6-section p {
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-@media (max-width: 768px) {
-  .web6-root { padding: 24px 20px; }
-  .web6-header, .web6-grid { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .web6-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
