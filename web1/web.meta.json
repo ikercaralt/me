@@ -5,7 +5,7 @@
   "title": "Panel Central",
   "category": "Sistemas",
   "status": "active",
-  "description": "Espacio modular web1 estructurado dentro del sistema monocromático.",
-  "tags": ["sistemas", "react"],
-  "updatedAt": "2026-01-01"
+  "description": "Centro operativo con reloj suizo, accesos directos a los módulos activos, tareas con prioridades, temporizador focus y notas rápidas.",
+  "tags": ["panel", "pomodoro", "tareas", "notas"],
+  "updatedAt": "2026-12-25"
 }

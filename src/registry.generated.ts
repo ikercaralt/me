@@ -9,7 +9,7 @@ export interface WebRegistryEntry {
 
 export const WEB_REGISTRY: WebRegistryEntry[] = [
   {
-    meta: {"id":"web1","number":1,"code":"01","title":"Panel Central","category":"Sistemas","status":"active","mode":"react","description":"Centro operativo con reloj suizo, tareas con prioridades, temporizador focus y notas rápidas.","tags":["productividad","pomodoro","tareas"],"updatedAt":"2026-12-25","entryPath":"./web1/src/index.tsx"},
+    meta: {"id":"web1","number":1,"code":"01","title":"Panel Central","category":"Sistemas","status":"active","mode":"react","description":"Centro operativo con reloj suizo, accesos directos a los módulos activos, tareas con prioridades, temporizador focus y notas rápidas.","tags":["panel","pomodoro","tareas","notas"],"updatedAt":"2026-12-25","entryPath":"./web1/src/index.tsx"},
     load: () => import('../web1/src/index'),
   },
   {
