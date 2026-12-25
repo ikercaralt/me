@@ -1,0 +1,33 @@
+name: Reportar un fallo
+description: Informar de un error visual o funcional en MEGAHUB o en un módulo webN.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Módulo afectado
+      placeholder: "Ej: Hub principal, web1, web6..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Qué ocurre
+      placeholder: Describe el comportamiento inesperado.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: "1. Ir a #/web6\n2. Pulsar...\n3. Ver error..."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Dispositivo y navegador
+      placeholder: "Ej: iPadOS Safari, Windows Chrome, macOS Firefox..."
+    validations:
+      required: false

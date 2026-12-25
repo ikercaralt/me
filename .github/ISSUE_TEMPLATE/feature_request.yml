@@ -1,0 +1,26 @@
+name: Proponer una mejora o módulo
+description: Sugerir una mejora del Hub o una nueva aplicación para web1–web40.
+title: "[FEAT] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Alcance
+      placeholder: "Ej: web2, web7, shell principal, README..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Descripción de la propuesta
+      placeholder: Qué debería resolver y por qué aporta valor.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalles técnicos opcionales
+      placeholder: Ideas de interfaz, entradas/salidas o referencias.
+    validations:
+      required: false
