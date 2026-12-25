@@ -9,7 +9,7 @@ export interface WebRegistryEntry {
 
 export const WEB_REGISTRY: WebRegistryEntry[] = [
   {
-    meta: {"id":"web1","number":1,"code":"01","title":"Panel Central","category":"Sistemas","status":"active","mode":"react","description":"Espacio modular web1 estructurado dentro del sistema monocromático.","tags":["sistemas","react"],"updatedAt":"2026-01-01","entryPath":"./web1/src/index.tsx"},
+    meta: {"id":"web1","number":1,"code":"01","title":"Panel Central","category":"Sistemas","status":"active","mode":"react","description":"Centro operativo con reloj suizo, tareas con prioridades, temporizador focus y notas rápidas.","tags":["productividad","pomodoro","tareas"],"updatedAt":"2026-12-25","entryPath":"./web1/src/index.tsx"},
     load: () => import('../web1/src/index'),
   },
   {
@@ -17,7 +17,7 @@ export const WEB_REGISTRY: WebRegistryEntry[] = [
     load: () => import('../web2/src/index'),
   },
   {
-    meta: {"id":"web3","number":3,"code":"03","title":"Archivo Editorial","category":"Datos","status":"wip","mode":"react","description":"Espacio modular web3 estructurado dentro del sistema monocromático.","tags":["datos","react"],"updatedAt":"2026-12-24","entryPath":"./web3/src/index.tsx"},
+    meta: {"id":"web3","number":3,"code":"03","title":"Bóveda de Ingeniería","category":"Editorial","status":"active","mode":"react","description":"Base de conocimiento con snippets, trampas comunes, checklist de primer PC y notas propias exportables.","tags":["snippets","git","react","terminal","checklist"],"updatedAt":"2026-12-25","entryPath":"./web3/src/index.tsx"},
     load: () => import('../web3/src/index'),
   },
   {
@@ -178,4 +178,4 @@ export const WEB_CATEGORIES = Array.from(
   new Set(WEB_REGISTRY.map((entry) => entry.meta.category))
 ).sort((a, b) => a.localeCompare(b, "es"));
 
-export const REGISTRY_STATS = {"total":40,"active":20,"wip":10,"draft":10,"react":40,"static":0,"placeholder":0};
+export const REGISTRY_STATS = {"total":40,"active":21,"wip":9,"draft":10,"react":40,"static":0,"placeholder":0};

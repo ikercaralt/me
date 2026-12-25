@@ -2,13 +2,10 @@
   "id": "web3",
   "number": 3,
   "code": "03",
-  "title": "Archivo Editorial",
-  "category": "Datos",
-  "status": "wip",
-  "description": "Espacio modular web3 estructurado dentro del sistema monocromático.",
-  "tags": [
-    "datos",
-    "react"
-  ],
-  "updatedAt": "2026-12-24"
+  "title": "Bóveda de Ingeniería",
+  "category": "Editorial",
+  "status": "active",
+  "description": "Base de conocimiento con snippets, trampas comunes, checklist de primer PC y notas propias exportables.",
+  "tags": ["snippets", "git", "react", "terminal", "checklist"],
+  "updatedAt": "2026-12-25"
 }
