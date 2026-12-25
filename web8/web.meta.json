@@ -2,13 +2,10 @@
   "id": "web8",
   "number": 8,
   "code": "08",
-  "title": "Monitor de Tareas",
-  "category": "Operaciones",
-  "status": "draft",
-  "description": "Espacio modular web8 estructurado dentro del sistema monocromático.",
-  "tags": [
-    "operaciones",
-    "react"
-  ],
-  "updatedAt": "2026-12-24"
+  "title": "CV & Portfolio",
+  "category": "Editorial",
+  "status": "active",
+  "description": "Currículum interactivo de Iker Caralt con proyectos en vivo, radar de competencias, GitHub Score, porcentajes reales de lenguaje y exportación PDF A4.",
+  "tags": ["cv", "portfolio", "github", "pdf", "iker"],
+  "updatedAt": "2026-12-25"
 }

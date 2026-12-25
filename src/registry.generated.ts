@@ -36,7 +36,7 @@ export const WEB_REGISTRY: WebRegistryEntry[] = [
     meta: {"id":"web7","number":7,"code":"07","title":"Lab Automática & Robótica","category":"Laboratorio","status":"active","mode":"static","description":"Suite interactiva independiente con anclajes directos (#pid, #cinematica, #scada, #vision, #senales): Control PID, brazo 3D Three.js, SCADA/USB, visión artificial y FFT.","tags":["pid","robotica","threejs","scada","vision","fft"],"updatedAt":"2026-12-25","staticUrl":"./web7/index.html","entryPath":"./web7/index.html"},
   },
   {
-    meta: {"id":"web8","number":8,"code":"08","title":"Monitor de Tareas","category":"Operaciones","status":"draft","mode":"react","description":"Espacio modular web8 estructurado dentro del sistema monocromático.","tags":["operaciones","react"],"updatedAt":"2026-12-24","entryPath":"./web8/src/index.tsx"},
+    meta: {"id":"web8","number":8,"code":"08","title":"CV & Portfolio","category":"Editorial","status":"active","mode":"react","description":"Currículum interactivo de Iker Caralt con proyectos en vivo, radar de competencias, GitHub Score, porcentajes reales de lenguaje y exportación PDF A4.","tags":["cv","portfolio","github","pdf","iker"],"updatedAt":"2026-12-25","entryPath":"./web8/src/index.tsx"},
     load: () => import('../web8/src/index'),
   },
   {
@@ -177,4 +177,4 @@ export const WEB_CATEGORIES = Array.from(
   new Set(WEB_REGISTRY.map((entry) => entry.meta.category))
 ).sort((a, b) => a.localeCompare(b, "es"));
 
-export const REGISTRY_STATS = {"total":40,"active":23,"wip":8,"draft":9,"react":39,"static":1,"placeholder":0};
+export const REGISTRY_STATS = {"total":40,"active":24,"wip":8,"draft":8,"react":39,"static":1,"placeholder":0};

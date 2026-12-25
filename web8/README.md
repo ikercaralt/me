@@ -1,6 +1,3 @@
-# 08 — Monitor de Tareas
+# 08 — CV & Portfolio (Iker Caralt)
 
-- ID: `web8`
-- Categoría: Operaciones
-- Estado: draft
-- Modo: react
+Currículum interactivo y portfolio técnico conectado en tiempo real a la API pública de GitHub, con gráfico radar SVG, editor local en localStorage, respaldo JSON y hoja de estilos de impresión A4.
