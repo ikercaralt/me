@@ -1,5 +1,5 @@
-name: Proponer una mejora o módulo
-description: Sugerir una mejora del Hub o una nueva aplicación para web1–web40.
+name: Proponer una mejora o nueva app
+description: Sugerir una mejora del sistema, una nueva aplicación MPA en apps/ o un motor para engcore.py.
 title: "[FEAT] "
 labels: ["enhancement"]
 body:
@@ -7,20 +7,20 @@ body:
     id: target
     attributes:
       label: Alcance
-      placeholder: "Ej: web2, web7, shell principal, README..."
+      placeholder: "Ej: apps/nueva-app, spatial-studio, morphoforge, engcore.py, Hub..."
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Descripción de la propuesta
-      placeholder: Qué debería resolver y por qué aporta valor.
+      placeholder: Qué problema resuelve y cómo debería funcionar.
     validations:
       required: true
   - type: textarea
     id: details
     attributes:
       label: Detalles técnicos opcionales
-      placeholder: Ideas de interfaz, entradas/salidas o referencias.
+      placeholder: Algoritmos, atajos de teclado, telemetría o formatos de exportación.
     validations:
       required: false

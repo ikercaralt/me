@@ -1,33 +1,33 @@
 name: Reportar un fallo
-description: Informar de un error visual o funcional en MEGAHUB o en un módulo webN.
+description: Informar de un error visual, numérico o funcional en MEGAHUB MPA o sus herramientas nativas.
 title: "[BUG] "
 labels: ["bug"]
 body:
   - type: input
     id: module
     attributes:
-      label: Módulo afectado
-      placeholder: "Ej: Hub principal, web1, web6..."
+      label: Aplicación o módulo afectado
+      placeholder: "Ej: Hub lanzador, dev-workbench, spatial-studio, morphoforge, engcore.py..."
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: Qué ocurre
-      placeholder: Describe el comportamiento inesperado.
+      placeholder: Describe el comportamiento inesperado o el error exacto.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: Cómo reproducirlo
-      placeholder: "1. Ir a #/web6\n2. Pulsar...\n3. Ver error..."
+      placeholder: "1. Abrir apps/morphoforge/index.html\n2. Pulsar...\n3. Ver error en consola..."
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Dispositivo y navegador
-      placeholder: "Ej: iPadOS Safari, Windows Chrome, macOS Firefox..."
+      label: Dispositivo, navegador o versión de Python
+      placeholder: "Ej: iPadOS Safari, Windows Chrome 131, Python 3.12..."
     validations:
       required: false
