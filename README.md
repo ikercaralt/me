@@ -6,7 +6,7 @@
 <br/>
 
 <!-- BADGES DE ESTADO Y STACK REAL -->
-[![Architecture](https://shields.io)](https://vitejs.dev)
+[![Architecture](https://shields.io)](#-04--arquitectura-y-motor-de-autodetección)
 [![TypeScript](https://shields.io)](https://typescriptlang.org)
 [![React](https://shields.io)](https://react.dev)
 [![Python](https://shields.io)](./public/downloads/engcore.py)
@@ -18,7 +18,7 @@
 **Estación de ingeniería web modular de grado de producción y suite nativa multiplataforma.**  
 *Diseñada bajo principios de Interacción Humano-Computadora (HCI), aislamiento de hilos y cero dependencias innecesarias.*
 
-[Explorar Aplicaciones](#-ecosistema-de-aplicaciones-mpa-apps) · [Descargar ENG-CORE TITAN](#-software-nativo-descargable-eng-core-titan) · [Arquitectura](#-arquitectura-y-motor-de-autodetección) · [Despliegue](#-desarrollo-local-y-ci-cd)
+[Explorar Aplicaciones](#-02--ecosistema-de-aplicaciones-mpa-apps) · [Descargar ENG-CORE TITAN](#-03--software-nativo-descargable-eng-core-titan) · [Arquitectura](#-04--arquitectura-y-motor-de-autodetección) · [Despliegue](#-05--desarrollo-local-y-ci-cd)
 
 </div>
 
@@ -36,7 +36,7 @@
 
 ## 02 // Ecosistema de Aplicaciones MPA (`apps/`)
 
-Cada módulo se compila de forma aislada en `dist/apps/<slug>/index.html` y cuenta con navegación de retorno integrada:
+Cada módulo se despliega de forma aislada en `apps/<slug>/index.html` y cuenta con navegación de retorno integrada:
 
 | Módulo | Ruta | Dominio | Capacidades de Ingeniería |
 | :--- | :--- | :--- | :--- |
@@ -118,19 +118,18 @@ MEGAHUB/
 ├── scripts/
 │   ├── discover.mjs           # Escáner automático -> genera src/apps.generated.ts
 │   └── hub-cli.mjs            # Asistente interactivo para crear nuevas apps (npm run new-app)
-├── src/                       # Lanzador principal (Buscador, Filtros, Paleta ⌘K, Descargas)
-└── vite.config.ts             # Bundler Multi-Page dinámico (rollupOptions.input)
+└── src/                       # Lanzador principal (Buscador, Filtros, Paleta ⌘K, Descargas)
 ```
 
 ---
 
 ## 05 // Desarrollo Local y CI/CD
 
-El repositorio incluye configuración nativa de **GitHub Codespaces** (`.devcontainer/devcontainer.json`) con instalación automática de dependencias y apertura de vista previa en el puerto `5173`.
+El repositorio incluye configuración nativa de **GitHub Codespaces** (`.devcontainer/devcontainer.json`) con instalación automática de dependencias y vista previa en el puerto `5173`.
 
 | Comando | Acción |
 | :--- | :--- |
-| `npm run dev` | Sincroniza el registro de aplicaciones e inicia el servidor de desarrollo Vite. |
+| `npm run dev` | Sincroniza el registro de aplicaciones e inicia el servidor de desarrollo local. |
 | `npm run new-app` | Lanza el asistente CLI para generar una nueva aplicación aislada en `apps/<slug>`. |
 | `npm run discover` | Regenera `src/apps.generated.ts` a partir de los manifiestos activos. |
 | `npm run typecheck` | Ejecuta validación estricta de tipos en todo el monorepo (`tsc --noEmit`). |
@@ -146,7 +145,7 @@ El repositorio incluye configuración nativa de **GitHub Codespaces** (`.devcont
 ![CSS3](https://shields.io)
 ![TypeScript](https://shields.io)
 ![React](https://shields.io)
-![Vite](https://shields.io)
+![Three.js](https://shields.io)
 ![Python](https://shields.io)
 ![GitHub Actions](https://shields.io)
 
@@ -155,7 +154,6 @@ El repositorio incluye configuración nativa de **GitHub Codespaces** (`.devcont
 **Arquitectura y Desarrollo:** [@ikercaralt](https://github.com) · **Licencia:** [MIT](./LICENSE)
 
 </div>
-
 
 ## Stack & Licencia
 
