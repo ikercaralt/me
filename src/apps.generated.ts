@@ -79,6 +79,17 @@ export const APPS: AppManifest[] = [
     "url": "./apps/engineering-vault/index.html"
   },
   {
+    "name": "MorphoForge & A-Life 3D",
+    "slug": "morphoforge",
+    "category": "IA & Bio-Simulación",
+    "status": "active",
+    "description": "Morfogénesis 3D NCA (WebGPU/WGSL + WebGL2 fallback), WASM binario cero-basura, cirugía láser, quimeras, física MLS-MPM, MAP-Elites y motor nativo Python/C++20.",
+    "icon": "Cpu",
+    "accentColor": "#e86a33",
+    "runtime": "react",
+    "url": "./apps/morphoforge/index.html"
+  },
+  {
     "name": "CV & Portfolio",
     "slug": "portfolio-cv",
     "category": "Perfil",
@@ -88,6 +99,17 @@ export const APPS: AppManifest[] = [
     "accentColor": "#e06c75",
     "runtime": "react",
     "url": "./apps/portfolio-cv/index.html"
+  },
+  {
+    "name": "Spatial & Physics 3D",
+    "slug": "spatial-studio",
+    "category": "Simulación 3D",
+    "status": "active",
+    "description": "Estación 3D de ingeniería: brazo robótico 6-DOF FABRIK con Gamepad, configurador PBR con CoG, espectro FFT 3D y física rígida balística.",
+    "icon": "Bot",
+    "accentColor": "#9bb55b",
+    "runtime": "react",
+    "url": "./apps/spatial-studio/index.html"
   }
 ];
 

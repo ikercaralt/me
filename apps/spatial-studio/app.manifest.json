@@ -1,0 +1,10 @@
+{
+  "name": "Spatial & Physics 3D",
+  "slug": "spatial-studio",
+  "category": "Simulación 3D",
+  "status": "active",
+  "description": "Estación 3D de ingeniería: brazo robótico 6-DOF FABRIK con Gamepad, configurador PBR con CoG, espectro FFT 3D y física rígida balística.",
+  "icon": "Bot",
+  "accentColor": "#9bb55b",
+  "runtime": "react"
+}

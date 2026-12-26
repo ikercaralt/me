@@ -132,6 +132,25 @@ export default function App() {
             </div>
           </div>
         </section>
+        <section className="native-card" aria-label="MorphoForge Native Engine" style={{ borderTopColor: "#5d98e8" }}>
+          <div>
+            <p className="native-kicker" style={{ color: "#5d98e8" }}>MORPHOFORGE NATIVE ENGINE (OFFLINE // PYTHON &amp; C++20)</p>
+            <h2 className="native-title">MorphoForge Core</h2>
+            <p className="native-desc">Motor científico descargable: CPPN morfológico, simulación MLS-MPM diferenciable con Adjoint Method, exportador binario STL multi-material y núcleo C++20 + OpenMP alineado a caché.</p>
+            <div className="native-metrics">
+              <div className="native-metric"><span>Solver</span><strong>Adjoint</strong></div>
+              <div className="native-metric"><span>Export</span><strong>STL Bin</strong></div>
+              <div className="native-metric"><span>Core</span><strong>C++20</strong></div>
+              <div className="native-metric"><span>Parallel</span><strong>OpenMP</strong></div>
+            </div>
+          </div>
+          <div className="native-right">
+            <div className="native-actions">
+              <a className="native-btn solid" style={{ background: "#5d98e8", borderColor: "#5d98e8" }} href="./downloads/morphoforge_engine.py" download="morphoforge_engine.py"><Download size={13} /><span>morphoforge_engine.py</span></a>
+              <a className="native-btn" href="./downloads/morphoforge_core.cpp" download="morphoforge_core.cpp"><Download size={13} /><span>morphoforge_core.cpp</span></a>
+            </div>
+          </div>
+        </section>
         <footer className="footer">
           <span>MEGAHUB MPA · AUTODESCUBRIMIENTO ACTIVO</span>
           <a href="https://github.com/ikercaralt/me" target="_blank" rel="noopener noreferrer">github.com/ikercaralt/me</a>
