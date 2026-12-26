@@ -5,17 +5,17 @@ export interface RoverConfig { chassis: number; suspension: number; wheels: numb
 export interface RoverMetrics { massKg: number; powerW: number; powerToWeight: number; bomEur: number; cog: [number, number, number]; }
 export const PART_OPTS = {
   chassis: [{ name: "Ligero", mass: 6.2, cost: 280, w: 0, h: 0.34 }, { name: "Reforzado", mass: 9.8, cost: 460, w: 0, h: 0.44 }, { name: "Blindado", mass: 14.5, cost: 790, w: 0, h: 0.56 }],
-  suspension: [{ name: "RÃ­gida", mass: 2.4, cost: 140 }, { name: "Rocker", mass: 4.1, cost: 320 }, { name: "Independiente", mass: 5.8, cost: 510 }],
+  suspension: [{ name: "Rígida", mass: 2.4, cost: 140 }, { name: "Rocker", mass: 4.1, cost: 320 }, { name: "Independiente", mass: 5.8, cost: 510 }],
   wheels: [{ name: "Goma", mass: 3.2, cost: 160, r: 0.32, wd: 0.22 }, { name: "Todoterreno", mass: 5.4, cost: 290, r: 0.42, wd: 0.32 }, { name: "Orugas", mass: 8.6, cost: 640, r: 0.36, wd: 0.38 }],
-  sensor: [{ name: "CÃ¡mara RGB", mass: 0.4, cost: 120, p: 12 }, { name: "LiDAR 360", mass: 1.6, cost: 920, p: 28 }, { name: "Multiespectral", mass: 2.4, cost: 1450, p: 36 }],
+  sensor: [{ name: "Cámara RGB", mass: 0.4, cost: 120, p: 12 }, { name: "LiDAR 360", mass: 1.6, cost: 920, p: 28 }, { name: "Multiespectral", mass: 2.4, cost: 1450, p: 36 }],
   battery: [{ name: "Compacta 24V", mass: 3.2, cost: 260, p: 420 }, { name: "Extendida 48V", mass: 6.1, cost: 520, p: 840 }, { name: "Doble LiFePO4", mass: 9.4, cost: 890, p: 1260 }],
 };
 const MAT_SPECS: Record<MatId, { label: string; color: string; metal: number; rough: number; density: number; mult: number }> = {
   carbono: { label: 'Fibra de Carbono 3K', color: '#1b1e24', metal: 0.25, rough: 0.36, density: 0.72, mult: 1.45 },
   aluminio: { label: 'Aluminio Anodizado', color: '#a8b2be', metal: 0.88, rough: 0.32, density: 1.0, mult: 1.0 },
   titanio: { label: 'Titanio Granallado', color: '#7b7f86', metal: 0.92, rough: 0.55, density: 1.32, mult: 1.9 },
-  polimero: { label: 'PolÃ­mero TÃ©cnico Mate', color: '#2b3038', metal: 0.05, rough: 0.85, density: 0.62, mult: 0.75 },
-  cobre: { label: 'Cobre ElectrolÃ­tico', color: '#c47548', metal: 0.95, rough: 0.28, density: 1.65, mult: 1.35 },
+  polimero: { label: 'Polímero Técnico Mate', color: '#2b3038', metal: 0.05, rough: 0.85, density: 0.62, mult: 0.75 },
+  cobre: { label: 'Cobre Electrolítico', color: '#c47548', metal: 0.95, rough: 0.28, density: 1.65, mult: 1.35 },
 };
 export { MAT_SPECS };
 function makePbrTextures(matId: MatId): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture; rough: THREE.CanvasTexture } {

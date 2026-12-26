@@ -46,7 +46,7 @@ export function createArmEngine(container: HTMLElement, onTelemetry: (t: ArmTele
   const camera = new THREE.PerspectiveCamera(42, container.clientWidth / Math.max(1, container.clientHeight), 0.1, 100);
   const orbit = new OrbitRig(camera, renderer.domElement, { theta: 0.78, phi: 1.04, radius: 6.8, target: [0.3, 1.1, 0] });
   scene.add(new THREE.HemisphereLight(0xeceae3, 0x1a202c, 0.75));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(5, 9, 5); sun.castShadow = true; sun.shadowMap.setSize(1024, 1024); scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(5, 9, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); scene.add(sun);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshStandardMaterial({ color: 0x11161e, roughness: 0.82, metalness: 0.1 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   scene.add(new THREE.GridHelper(10, 20, 0x2d3543, 0x1b212d));
