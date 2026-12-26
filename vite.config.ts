@@ -55,6 +55,8 @@ function staticAppsPlugin(staticSlugs: string[]): Plugin {
       });
     },
     closeBundle() {
+      const pubDl = path.join(ROOT, "public", "downloads");
+      if (fs.existsSync(pubDl) && fs.existsSync(DIST_DIR)) copyDirFiltered(pubDl, path.join(DIST_DIR, "downloads"));
       if (!fs.existsSync(DIST_DIR)) return;
       for (const slug of staticSlugs) copyDirFiltered(path.join(APPS_DIR, slug), path.join(DIST_DIR, 'apps', slug));
     },
@@ -63,6 +65,7 @@ function staticAppsPlugin(staticSlugs: string[]): Plugin {
 const { viteInputs, staticSlugs } = getAppBuckets();
 export default defineConfig({
   base: './',
+  publicDir: 'public',
   plugins: [react(), staticAppsPlugin(staticSlugs)],
   server: { port: 5173, host: true },
   build: { target: 'es2020', sourcemap: false, rollupOptions: { input: viteInputs } },

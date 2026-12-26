@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Plus, Trash2 } from 'lucide-react';
+import { Check, Copy, Download, Plus, Trash2 } from 'lucide-react';
+import { buildBodeCsv, buildWaveCsv, downloadText, nearestStd, nextStd, thermalAlert, type ESeries } from './pro';
 import { BOOLEAN_LAWS, EMBEDDED_SNIPPETS, FORMULAS, LOGIC_GATES, RESISTOR_BANDS, SI_PREFIXES, type GateId } from './data';
 import { copyText, formatSI, groupBinary, solveOhm, toTwosComplement } from './math';
 import './styles.css';
@@ -7,7 +8,7 @@ import './styles.css';
 type TabId = 'dc' | 'resistor' | 'ac' | 'digital' | 'logic' | 'embedded';
 type OhmPair = 'VI' | 'VR' | 'VP' | 'IR' | 'IP' | 'RP';
 
-const E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+
 const LAB_SAFETY = [
   'Corriente (A) se mide en SERIE; tensión (V) en PARALELO. Resistencia (Ω) siempre SIN alimentación.',
   'Conecta siempre GND común entre la fuente externa y Arduino/ESP32 para compartir referencia de 0V.',
@@ -16,28 +17,6 @@ const LAB_SAFETY = [
   'Revisa la polaridad de condensadores electrolíticos y LEDs antes de dar tensión.',
   'En filtros RC recuerda: τ = R·C (63.2% de carga) y 5τ ≈ 99.3% (régimen permanente).',
 ];
-
-function nextE12(ohms: number): number {
-  if (!Number.isFinite(ohms) || ohms <= 0) return 0;
-  const exp = Math.floor(Math.log10(ohms) + 1e-12);
-  const scaled = ohms / Math.pow(10, exp);
-  const found = E12.find((v) => v >= scaled - 1e-12);
-  return (found !== undefined ? found : 10) * Math.pow(10, exp);
-}
-
-function nearestE12(ohms: number): number {
-  if (!Number.isFinite(ohms) || ohms <= 0) return 0;
-  const exp = Math.floor(Math.log10(ohms) + 1e-12);
-  const scaled = ohms / Math.pow(10, exp);
-  const candidates = [...E12, 10.0];
-  let best = candidates[0];
-  let bestDiff = Math.abs(scaled - best);
-  for (const v of candidates) {
-    const d = Math.abs(scaled - v);
-    if (d < bestDiff) { best = v; bestDiff = d; }
-  }
-  return best * Math.pow(10, exp);
-}
 
 const DIGIT_BANDS = RESISTOR_BANDS.filter((b) => b.digit !== null);
 const MULT_BANDS = RESISTOR_BANDS.filter((b) => b.mult !== null);
@@ -54,6 +33,8 @@ const PAIR_LABELS: Record<OhmPair, [string, string]> = {
 
 export default function Web6Page() {
   const [tab, setTab] = useState<TabId>('dc');
+  const [series, setSeries] = useState<ESeries>('E24');
+  const [tolPct, setTolPct] = useState(5);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [pair, setPair] = useState<OhmPair>('VR');
@@ -100,7 +81,12 @@ export default function Web6Page() {
     }
   };
 
-  const ohm = useMemo(() => solveOhm(pair, ohmA, ohmB), [ohmA, ohmB, pair]);
+  const tol = tolPct / 100;
+const ohm = useMemo(() => solveOhm(pair, ohmA, ohmB), [ohmA, ohmB, pair]);
+const divVMin = (divR1 * (1 + tol) + divR2 * (1 - tol)) > 0 ? (vIn * divR2 * (1 - tol)) / (divR1 * (1 + tol) + divR2 * (1 - tol)) : 0;
+const divVMax = (divR1 * (1 - tol) + divR2 * (1 + tol)) > 0 ? (vIn * divR2 * (1 + tol)) / (divR1 * (1 - tol) + divR2 * (1 + tol)) : 0;
+const divIMax = (divR1 * (1 - tol) + divR2 * (1 - tol)) > 0 ? vIn / (divR1 * (1 - tol) + divR2 * (1 - tol)) : 0;
+const divPMax = divIMax * divIMax * Math.max(divR1, divR2) * (1 + tol);
   const divTotal = divR1 + divR2;
   const vOut = divTotal > 0 ? (vIn * divR2) / divTotal : 0;
   const divI = divTotal > 0 ? vIn / divTotal : 0;
@@ -109,10 +95,10 @@ export default function Web6Page() {
     const iA = ledImA / 1000;
     if (ledVs <= ledVf || iA <= 0) return null;
     const rExact = (ledVs - ledVf) / iA;
-    const rComm = nextE12(rExact);
+    const rComm = nextStd(rExact, series);
     const iReal = (ledVs - ledVf) / rComm;
     const pR = iReal * iReal * rComm;
-    const rating = pR < 0.125 ? '1/4 W sobrada' : pR < 0.25 ? '1/2 W recomendada' : '1 W o mayor';
+    const rating = thermalAlert(pR);
     return { rExact, rComm, pR, rating };
   }, [ledImA, ledVf, ledVs]);
 
@@ -125,7 +111,7 @@ export default function Web6Page() {
   const resValue = (b1 * 10 + b2) * bm;
   const invBands = useMemo(() => {
     if (!Number.isFinite(invOhms) || invOhms <= 0) return null;
-    const std = nearestE12(invOhms);
+    const std = nearestStd(invOhms, series);
     const exp = Math.floor(Math.log10(std) + 1e-12) - 1;
     const mant = Math.round(std / Math.pow(10, exp));
     const d1 = Math.floor(mant / 10);
@@ -188,7 +174,7 @@ export default function Web6Page() {
             <h1 className="web6-title">Lab Electrónica</h1>
             <p className="web6-sub">Instrumento en negro, grises y blanco neón: DC, LED E12, resistencias, osciloscopio RC/RLC, digital C2, puertas lógicas, Full Adder y Arduino/ESP32.</p>
           </div>
-          <span className="web6-tag-neon">MODE // NEON-WHITE</span>
+          <div className="web6-btn-row">{(['E12','E24','E96'] as ESeries[]).map((s) => <button key={s} type="button" className={'web6-btn' + (series === s ? ' active' : '')} onClick={() => setSeries(s)}>{s}</button>)}<select className="web6-select" style={{ width: 88, height: 30 }} aria-label="Tolerancia" value={tolPct} onChange={(e) => setTolPct(Number(e.target.value))}>{[10,5,2,1,0.5,0.1].map((t) => <option key={t} value={t}>Â±{t}%</option>)}</select></div>
         </header>
 
         <nav className="web6-tabs" aria-label="Instrumentos">
@@ -201,7 +187,7 @@ export default function Web6Page() {
           <>
             <div className="web6-split">
               <section className="web6-pane">
-                <div className="web6-pane-head"><span>Ley de Ohm & Potencia</span></div>
+                <div className="web6-pane-head"><span>Ley de Ohm Â· {ohm ? thermalAlert(ohm.P) : ''}</span></div>
                 <div className="web6-btn-row">
                   {(['VI', 'VR', 'VP', 'IR', 'IP', 'RP'] as OhmPair[]).map((p) => (
                     <button key={p} className={'web6-btn' + (pair === p ? ' active' : '')} onClick={() => setPair(p)}>{p}</button>
@@ -220,7 +206,7 @@ export default function Web6Page() {
               </section>
 
               <section className="web6-pane">
-                <div className="web6-pane-head"><span>Divisor de tensión (sin carga)</span></div>
+                <div className="web6-pane-head"><span>Divisor Worst-Case (±{tolPct}%): {formatSI(divVMin, "V")} .. {formatSI(divVMax, "V")}</span></div>
                 <div className="web6-ctrl-grid">
                   <div className="web6-field"><label className="web6-label" htmlFor="w6-vin">Vin (V)</label><input id="w6-vin" className="web6-input" type="number" step="any" value={vIn} onChange={(e) => setVIn(Number(e.target.value))} /></div>
                   <div className="web6-field"><label className="web6-label" htmlFor="w6-r1">R1 (Ω)</label><input id="w6-r1" className="web6-input" type="number" step="any" value={divR1} onChange={(e) => setDivR1(Number(e.target.value))} /></div>
@@ -362,7 +348,13 @@ export default function Web6Page() {
                   <polyline fill="none" stroke="#fff" strokeWidth="2.2" points={ac.outPts} style={{ filter: 'drop-shadow(0 0 5px rgba(255,255,255,0.7))' }} />
                 </svg>
               </div>
-              <div className="web6-note">En f = fc la salida cae a −3 dB (~70.7% de amplitud) y el desfase es exactamente −45°. |Z| = {formatSI(ac.z, 'Ω')}.</div>
+              <div className="web6-btn-row">
+  <button type="button" className="web6-btn" onClick={() => downloadText("osciloscopio.csv", buildWaveCsv(ac.inPts, ac.outPts), "text/csv")}><Download size={10} /><span>Wave CSV</span></button>
+  <button type="button" className="web6-btn" onClick={() => downloadText("osciloscopio.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" style="background:#020202"><polyline fill="none" stroke="#666" stroke-dasharray="4 4" points="' + ac.inPts + '"/><polyline fill="none" stroke="#fff" stroke-width="2" points="' + ac.outPts + '"/></svg>', "image/svg+xml")}><Download size={10} /><span>SVG</span></button>
+  <button type="button" className="web6-btn" onClick={() => downloadText("bode-rc.csv", buildBodeCsv(ac.fc).csv, "text/csv")}><Download size={10} /><span>Bode CSV</span></button>
+</div>
+<div className="web6-svg-box"><svg viewBox="0 0 360 110" width="100%" height="110"><line x1="0" y1="18" x2="360" y2="18" stroke="#262626" strokeDasharray="3 3" /><text x="6" y="14" fill="#888" fontSize="9" fontFamily="monospace">BODE -3dB @ fc</text><polyline fill="none" stroke="#fff" strokeWidth="2" points={buildBodeCsv(ac.fc).pts} /></svg></div>
+<div className="web6-note">Worst-Case Divisor (Â±{tolPct}%): Vout [{formatSI(divVMin, "V")} .. {formatSI(divVMax, "V")}] Â· {thermalAlert(divPMax)} Â· |Z| = {formatSI(ac.z, "Î©")}.</div>
             </section>
           </div>
         )}

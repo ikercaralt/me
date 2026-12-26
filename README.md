@@ -1,200 +1,159 @@
 <div align="center">
 
-<a href="https://ikercaralt.github.io/me/">
-  <img src="./docs/banner.svg" alt="MEGAHUB — Modular Web System" width="100%" />
-</a>
+<!-- CABECERA TÉCNICA MONOCROMÁTICA -->
+<img src="https://vercel.app" width="100%" alt="MEGAHUB Banner"/>
 
-<br />
-<br />
+<br/>
 
-[![Live Site](https://img.shields.io/badge/LIVE-ikercaralt.github.io%2Fme-0a0a0a?style=flat-square&labelColor=181818&color=f2f2f2)](https://ikercaralt.github.io/me/)
-[![CI & Deploy](https://github.com/ikercaralt/me/actions/workflows/deploy.yml/badge.svg)](https://github.com/ikercaralt/me/actions/workflows/deploy.yml)
-[![React](https://img.shields.io/badge/React-18-0a0a0a?style=flat-square&labelColor=181818&color=8c8c8c)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-0a0a0a?style=flat-square&labelColor=181818&color=8c8c8c)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-0a0a0a?style=flat-square&labelColor=181818&color=8c8c8c)](https://vite.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0a0a0a?style=flat-square&labelColor=181818&color=595959)](./LICENSE)
+<!-- BADGES DE ESTADO Y STACK REAL -->
+[![Architecture](https://shields.io)](#-04--arquitectura-y-motor-de-autodetección)
+[![TypeScript](https://shields.io)](https://typescriptlang.org)
+[![React](https://shields.io)](https://react.dev)
+[![Python](https://shields.io)](./public/downloads/engcore.py)
+[![Codespaces](https://shields.io)](./.devcontainer/devcontainer.json)
+[![License](https://shields.io)](./LICENSE)
 
-<p>
-  <img src="https://img.shields.io/badge/HTML5-e86a33?style=flat-square&logo=html5&logoColor=0e1116" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-5d98e8?style=flat-square&logo=css3&logoColor=0e1116" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-e4b04a?style=flat-square&logo=javascript&logoColor=0e1116" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/TypeScript-5d98e8?style=flat-square&logo=typescript&logoColor=0e1116" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React-35b59a?style=flat-square&logo=react&logoColor=0e1116" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-9bb55b?style=flat-square&logo=vite&logoColor=0e1116" alt="Vite" />
-  <img src="https://img.shields.io/badge/Three.js-eceae3?style=flat-square&logo=threedotjs&logoColor=0e1116" alt="Three.js" />
-</p>
+<br/>
 
-**Arquitectura web modular con estética Notion Suizo en negro y grises, autodetección automática de módulos y despliegue continuo en GitHub Pages.**
+**Estación de ingeniería web modular de grado de producción y suite nativa multiplataforma.**  
+*Diseñada bajo principios de Interacción Humano-Computadora (HCI), aislamiento de hilos y cero dependencias innecesarias.*
 
-[Abrir en vivo](https://ikercaralt.github.io/me/) · [Módulos](#módulos-activos) · [Arquitectura](#arquitectura) · [Contribuir](./CONTRIBUTING.md) · [Seguridad](./SECURITY.md)
+[Explorar Aplicaciones](#-02--ecosistema-de-aplicaciones-mpa-apps) · [Descargar ENG-CORE TITAN](#-03--software-nativo-descargable-eng-core-titan) · [Arquitectura](#-04--arquitectura-y-motor-de-autodetección) · [Despliegue](#-05--desarrollo-local-y-ci-cd)
 
 </div>
 
 ---
 
-## Visión
+## 01 // Filosofía de Ingeniería
 
-**MEGAHUB** unifica hasta 40 aplicaciones independientes (`web1`–`web40`, escalable a cualquier `webN`) bajo un único *shell* rápido, minimalista y tipado estrictamente en TypeScript. Permite mezclar módulos **React** con *lazy loading* y sitios **HTML/CSS/JS** estáticos dentro del mismo repositorio sin modificar rutas ni menús manualmente.
+**MEGAHUB v3.0** elimina el acoplamiento tradicional de las *Single-Page Applications* monolíticas. Cada herramienta vive como una aplicación independiente bajo una arquitectura **Multi-Page App (MPA)** real: al lanzarse desde el Hub principal (`⌘K`), se abre en su propia pestaña aislada del navegador con presupuesto de memoria propio y cero impacto sobre el resto del ecosistema.
 
----
-
-## Módulos activos
-
-| Nº | Módulo | Categoría | Acceso directo | Capacidades principales |
-| :--- | :--- | :--- | :--- | :--- |
-| `01` | **Panel Central** | Sistemas | [Abrir `#/web1`](https://ikercaralt.github.io/me/#/web1) | Reloj suizo en tiempo real, accesos directos al resto del Hub, gestor de tareas con prioridades, temporizador Pomodoro/Focus con contador de sesiones y notas rápidas autoguardadas. |
-| `03` | **Bóveda de Ingeniería** | Editorial | [Abrir `#/web3`](https://ikercaralt.github.io/me/#/web3) | 24 referencias y snippets (Git, Terminal, HTML/CSS, TS/React, VS Code, Seguridad), trampas frecuentes, checklist interactivo de entorno PC, favoritos, snippets propios y backup `.json` / `.md`. |
-| `04` | **Dev Workbench** | Datos | [Abrir `#/web4`](https://ikercaralt.github.io/me/#/web4) | JSON Studio (validación, formato, ordenación recursiva, tabla filtrable, generador de interfaces **TypeScript** y exportación **CSV**), Regex Tester seguro con 8 presets, Grid/Flexbox Lab, Base64 UTF-8 / URL / Slug / UUID / SHA-256, conversor CSS/WCAG y referencia HTTP + Utility Types. |
-| `05` | **Codex de Ingeniería** | Laboratorio | [Abrir `#/web5`](https://ikercaralt.github.io/me/#/web5) | Enciclopedia enfocada en **JavaScript, TypeScript, C++, Java, Python y GitHub**: 36 guías con errores típicos, comparador lado a lado de 5 lenguajes, quiz técnico con racha y repaso de fallos, roadmap, recursos oficiales y cuaderno personal. |
-| `06` | **Lab Electrónica & Automática** | Laboratorio | [Abrir `#/web6`](https://ikercaralt.github.io/me/#/web6) | Estación con tema aislado en **negro obsidiana, grises y blanco neón**: Ley de Ohm/Potencia, divisor de tensión SVG, resistencia LED (serie E12), código IEC de resistencias, análisis RC/RLC con osciloscopio dual, binario/C2, puertas lógicas, Full Adder, Arduino/ESP32 y Laplace/SI. |
-
-> Los módulos `web2` y `web7`–`web40` permanecen como ranuras base listas para incorporar nuevas herramientas sin alterar la arquitectura central.
+* **Single Source of Truth (SSOT):** Un motor de autodetección escanea los manifiestos de cada aplicación y sincroniza dinámicamente el lanzador principal, los accesos directos internos y el porfolio.
+* **Resiliencia y Aislamiento:** Procesamiento intensivo delegado a **Web Workers** dedicados (neutralización de ReDoS en Regex) y persistencia local tolerante a fallos.
+* **Dualidad Web + Nativo:** Combina 7 aplicaciones interactivas en navegador con **ENG-CORE TITAN**, una estación científica por terminal en Python puro ejecutable offline en cualquier PC o portátil.
 
 ---
 
-## Arquitectura
+## 02 // Ecosistema de Aplicaciones MPA (`apps/`)
 
-~~~text
-  ./web1 .. ./web40 (+ futuras webN)
-        │
-        ├── src/index.tsx    ──► Modo React  (lazy import + ErrorBoundary aislado)
-        ├── index.html       ──► Modo HTML   (iframe sandbox + copia a dist/webN/)
-        └── (carpeta vacía)  ──► Placeholder (ficha técnica sin romper el build)
-        │
-        ▼
-  scripts/sync-registry.mjs  ──► src/registry.generated.ts
-        │
-        ▼
-  tsc --noEmit  ──►  vite build (base: './')  ──►  scripts/copy-static.mjs
-        │
-        ▼
-  GitHub Actions  ──►  GitHub Pages (Hash Routing: #/webN)
-~~~
+Cada módulo se despliega de forma aislada en `apps/<slug>/index.html` y cuenta con navegación de retorno integrada:
 
-### Principios de ingeniería aplicados
-
-- **Cero configuración manual:** añadir o editar cualquier carpeta `webN` actualiza el registro automáticamente en `dev`, `build` y CI.
-- **Aislamiento de fallos:** cada módulo React se renderiza dentro de un `ErrorBoundary` propio; un error en una web no afecta a las demás.
-- **Compatibilidad total con GitHub Pages:** rutas relativas (`base: './'`) y *hash routing* (`#/webN`) eliminan los errores `404` en recargas directas.
-- **Estilos encapsulados:** cada módulo usa clases con prefijo propio (`.web1-*`, `.web6-*`) consumiendo los tokens globales de `src/tokens.css`.
-- **Seguridad frontend:** sin `dangerouslySetInnerHTML`, enlaces externos con `rel="noopener noreferrer"`, *iframes* con `sandbox` y persistencia local tolerante a errores.
-- **Accesibilidad y rendimiento:** `prefers-reduced-motion`, foco visible por teclado, *code splitting*, `useDeferredValue` en búsquedas extensas y vistas adaptables desde móvil (`390px`) hasta escritorio.
+| Módulo | Ruta | Dominio | Capacidades de Ingeniería |
+| :--- | :--- | :--- | :--- |
+| **Panel Central** | `apps/command-center` | `Sistemas` | Centro operativo con reloj de precisión, gestor de tareas con navegación tipo Vim (`J/K/Space/N`), temporizador Focus con sintetizador **Web Audio API** y backup JSON. |
+| **Dev Workbench** | `apps/dev-workbench` | `Herramientas` | Detección automática en tiempo real (`JWT`, `JSON`, `Hex`, `Epoch`, `Base64`), motor Regex en **Web Worker** aislado, generador de esquemas **TS + Zod** y contraste perceptual **APCA (WCAG 3.0)**. |
+| **Lab Electrónica** | `apps/electronics-lab` | `Laboratorio` | Series comerciales (`E12/E24/E96`), análisis **Worst-Case** por tolerancia, alertas de disipación térmica (`1/4W–1W`), trazado dinámico de **Bode** y exportación CSV/SVG. |
+| **Lab Robótica** | `apps/automation-robotics` | `Laboratorio` | Simuladores interactivos de control PID, cinemática 3D en **Three.js**, paneles SCADA, visión artificial y análisis espectral FFT. |
+| **Codex Ingeniería** | `apps/code-codex` | `Programación` | Enciclopedia técnica, comparador sintáctico multi-lenguaje, cuestionarios de repaso y cuaderno para JS, TS, C++, Java, Python y Git. |
+| **Bóveda Técnica** | `apps/engineering-vault` | `Editorial` | Referencias rápidas de consola, seguridad frontend, arquitectura y checklists de configuración de entorno. |
+| **CV & Portfolio** | `apps/portfolio-cv` | `Perfil` | Currículum interactivo sincronizado automáticamente con el grafo de aplicaciones del Hub y exportación limpia a PDF A4. |
 
 ---
 
-## Experiencia de navegación y atajos
+## 03 // Software Nativo Descargable (`ENG-CORE TITAN`)
 
-Vistas disponibles en el índice: **Cuadrícula suiza**, **Tabla ordenable** y **Tablero por estado** (`ACTIVO`, `EN CURSO`, `BORRADOR`), con filtros combinados por categoría, estado y tipo, más fijados y recientes guardados en `localStorage`.
+Incluido en el directorio `public/downloads/engcore.py` y accesible mediante descarga directa desde la interfaz principal. Escrito en **Python 3.10+ estándar (0 dependencias externas)** para ejecución inmediata en **Windows, Linux y macOS**.
 
-| Atajo | Acción |
-| :--- | :--- |
-| `⌘K` / `Ctrl+K` | Abrir paleta de comandos |
-| `⌘B` / `Ctrl+B` | Mostrar u ocultar barra lateral |
-| `Alt+←` / `Alt+→` | Navegar al módulo anterior o siguiente |
-| `F` | Activar o desactivar modo enfoque |
-| `Esc` | Cerrar paleta o salir del modo enfoque |
-| `/` | Enfocar buscador interno en `web5` |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>1. Control y Automática</h4>
+      <ul>
+        <li><b>Routh-Hurwitz:</b> Polinomios hasta grado 6 con resolución de casos singulares (ε → 0⁺ y polinomio auxiliar).</li>
+        <li><b>Raíces Aberth-Ehrlich:</b> Cálculo numérico de polos complejos y margen de estabilidad.</li>
+        <li><b>PID Industrial:</b> Sintonización (Ziegler-Nichols, Cohen-Coon, ITAE), discretización <b>Tustin</b> y exportación directa a <code>pid_controller.h</code> (C/C++) y <code>pid_verify.m</code>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>2. Robótica y Mecánica</h4>
+      <ul>
+        <li><b>Cinemática Directa DH:</b> Cadena cinemática de <i>N</i> grados de libertad, matriz homogénea 4×4 y ángulos RPY.</li>
+        <li><b>Cinemática Inversa 3-DOF:</b> Soluciones codo arriba/abajo y detección de singularidades (<code>det(J) ≈ 0</code>).</li>
+        <li><b>Actuadores:</b> Dimensionamiento de par pico/RMS con reductora y perfil trapezoidal.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>3. Electrotecnia y Electrónica</h4>
+      <ul>
+        <li><b>Sistemas 3Φ y REBT:</b> Fasores desequilibrados, cálculo de líneas (ITC-BT-19) y baterías de condensadores (Y/Δ).</li>
+        <li><b>Síntesis R &amp; Bode:</b> Optimización combinatoria (2R/3R) sobre E12/E24/E96 y gráficas ASCII en consola.</li>
+        <li><b>Quine-McCluskey:</b> Minimización exacta de funciones booleanas (1–5 variables) en Suma de Productos.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h4>4. Informática, Redes y Numérico</h4>
+      <ul>
+        <li><b>Planificador VLSM/CIDR:</b> Asignación óptima de subredes IPv4 con exportación directa a CSV.</li>
+        <li><b>Inspector IEEE-754:</b> Desglose bit-a-bit de <code>Float32</code> y <code>Float64</code> (signo, exponente, mantisa, ULP).</li>
+        <li><b>Auditor TCP &amp; SPC:</b> Escáner concurrente de puertos con latencia P95, regresión polinómica y capacidad <code>Cp/Cpk</code>.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+```bash
+# Ejecución instantánea offline (sin pip install)
+python engcore.py
+
+# Ejecutar batería de auto-diagnóstico (16/16 motores matemáticos)
+python engcore.py --self-test
+```
 
 ---
 
-## Estructura del repositorio
+## 04 // Arquitectura y Motor de Autodetección
 
-~~~text
-./
-├── .github/
-│   ├── workflows/deploy.yml       # CI (PRs) y despliegue automático a GitHub Pages
-│   ├── ISSUE_TEMPLATE/            # Formularios estructurados de bugs y mejoras
-│   ├── dependabot.yml             # Actualizaciones automáticas de dependencias
-│   └── pull_request_template.md   # Checklist técnico para Pull Requests
-├── docs/
-│   └── banner.svg                 # Cabecera vectorial monocromática del repositorio
+```text
+MEGAHUB/
+├── .devcontainer/             # Entorno preconfigurado para GitHub Codespaces (Node 20)
+├── .github/workflows/         # Pipeline CI/CD: typecheck -> build MPA -> GitHub Pages
+├── apps/                      # Aplicaciones web aisladas (cada una es un entry-point)
+│   └── <slug>/
+│       ├── app.manifest.json  # Metadatos declarativos (nombre, categoría, icono, color)
+│       ├── index.html         # Documento HTML independiente
+│       └── src/main.tsx       # Montaje aislado React + tokens globales
+├── public/downloads/          # Software nativo descargable (engcore.py + guía .exe)
 ├── scripts/
-│   ├── sync-registry.mjs          # Autodetección universal de módulos web*
-│   ├── copy-static.mjs            # Copia sitios estáticos a dist/
-│   └── scaffold.mjs               # Generador idempotente (react o static)
-├── src/                           # Shell principal del Hub
-│   ├── components/
-│   ├── App.tsx
-│   ├── hub.css
-│   ├── storage.ts
-│   ├── tokens.css
-│   └── types.ts
-├── web1/ ... web40/               # Módulos independientes
-├── .editorconfig                  # Formato consistente entre editores y SO
-├── .gitattributes                 # Normalización de finales de línea LF
-├── .gitignore
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── index.html
-├── LICENSE
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
-~~~
+│   ├── discover.mjs           # Escáner automático -> genera src/apps.generated.ts
+│   └── hub-cli.mjs            # Asistente interactivo para crear nuevas apps (npm run new-app)
+└── src/                       # Lanzador principal (Buscador, Filtros, Paleta ⌘K, Descargas)
+```
 
 ---
 
-## Desarrollo local
+## 05 // Desarrollo Local y CI/CD
 
-Requisitos: **Node.js 18+** (recomendado 20 LTS) y **npm**.
+El repositorio incluye configuración nativa de **GitHub Codespaces** (`.devcontainer/devcontainer.json`) con instalación automática de dependencias y vista previa en el puerto `5173`.
 
-~~~bash
-git clone https://github.com/ikercaralt/me.git
-cd me
-npm install
-npm run dev
-~~~
-
-| Script | Función |
+| Comando | Acción |
 | :--- | :--- |
-| `npm run dev` | Sincroniza el registro e inicia el servidor de desarrollo en `:5173` |
-| `npm run sync` | Escanea `web*` y regenera `src/registry.generated.ts` |
-| `npm run scaffold` | Crea módulos `web1`–`web40` faltantes sin sobrescribir archivos |
-| `npm run scaffold:static` | Igual que `scaffold`, usando plantillas HTML estáticas |
-| `npm run typecheck` | Validación estricta de TypeScript (`tsc --noEmit`) |
-| `npm run build` | Sincroniza, valida tipos, compila en `dist/` y copia webs estáticas |
-| `npm run preview` | Sirve localmente el bundle compilado de producción |
+| `npm run dev` | Sincroniza el registro de aplicaciones e inicia el servidor de desarrollo local. |
+| `npm run new-app` | Lanza el asistente CLI para generar una nueva aplicación aislada en `apps/<slug>`. |
+| `npm run discover` | Regenera `src/apps.generated.ts` a partir de los manifiestos activos. |
+| `npm run typecheck` | Ejecuta validación estricta de tipos en todo el monorepo (`tsc --noEmit`). |
+| `npm run build` | Compila el lanzador, todas las apps MPA y empaqueta los descargables en `dist/`. |
 
 ---
 
-## Añadir un nuevo módulo
+## 06 // Stack Tecnológico y Créditos
 
-1. Crea `webN/` en la raíz (por ejemplo `web41/`).
-2. Elige formato:
-   - **React:** `web41/src/index.tsx` con exportación `default`.
-   - **Estático:** `web41/index.html` (+ sus CSS/JS/activos).
-3. Añade opcionalmente `web41/web.meta.json`:
+<div align="center">
 
-~~~json
-{
-  "title": "Nombre del módulo",
-  "category": "Sistemas",
-  "status": "active",
-  "description": "Resumen conciso de la utilidad del módulo.",
-  "tags": ["utilidad", "ejemplo"]
-}
-~~~
+![HTML5](https://shields.io)
+![CSS3](https://shields.io)
+![TypeScript](https://shields.io)
+![React](https://shields.io)
+![Three.js](https://shields.io)
+![Python](https://shields.io)
+![GitHub Actions](https://shields.io)
 
-4. Publica en `main`; GitHub Actions valida y despliega automáticamente.
+<br/>
 
----
+**Arquitectura y Desarrollo:** [@ikercaralt](https://github.com) · **Licencia:** [MIT](./LICENSE)
 
-## Roadmap
-
-- [x] Shell principal estilo Notion Suizo con 3 vistas, `⌘K`, favoritos y recientes
-- [x] Motor de autodetección híbrido (`react` / `static` / `placeholder`)
-- [x] CI/CD automatizado hacia GitHub Pages
-- [x] `web1` — Panel Central
-- [x] `web3` — Bóveda de Ingeniería
-- [x] `web4` — Dev Workbench
-- [x] `web5` — Codex de Ingeniería (JS, TS, C++, Java, Python, GitHub)
-- [x] `web6` — Lab Electrónica & Automática (negro, grises y blanco neón)
-- [x] Gobernanza de repositorio (Dependabot, Security, Contributing, Issue/PR templates)
-- [ ] `web2` — Sistema Tipográfico & Contraste WCAG
-- [ ] `web7`–`web40` — Expansión modular progresiva
-- [ ] Soporte PWA instalable offline
-
----
+</div>
 
 ## Stack & Licencia
 

@@ -1,3 +1,4 @@
+import { APPS } from '../../../src/apps.generated.ts';
 export interface CvSkill {
   name: string;
   level: number;
@@ -128,74 +129,16 @@ export const DEFAULT_PROFILE: CvProfile = {
         'Expansión hacia sistemas de bajo nivel, APIs, pruebas automatizadas y proyectos open-source documentados.',
     },
   ],
-  projects: [
-    {
-      id: 'p-hub',
-      code: '00',
-      name: 'MEGAHUB Shell & Auto-Discovery',
-      role: 'Arquitectura · CI/CD',
-      stack: ['React 18', 'TypeScript', 'Vite', 'GitHub Actions'],
-      summary:
-        'Shell modular con autodetección híbrida (React lazy + HTML estático), ErrorBoundaries aislados, ⌘K, 3 vistas y sistema de color WCAG.',
-      impact: 'Despliegue automático sin mantenimiento manual.',
-      href: '../../index.html',
-    },
-    {
-      id: 'p-w7',
-      code: '07',
-      name: 'Lab Automática & Robótica 3D',
-      role: 'Simulación · 3D · DSP',
-      stack: ['Three.js', 'Web Serial', 'Sobel 3×3', 'FFT Radix-2'],
-      summary:
-        'Cinco laboratorios con enlaces de anclaje directos: lazo PID, brazo 3D con cinemática inversa, SCADA USB, visión artificial y cuaderno FFT.',
-      impact: 'Traduce teoría de ingeniería a simulación interactiva.',
-      href: '../automation-robotics/index.html',
-    },
-    {
-      id: 'p-w6',
-      code: '06',
-      name: 'Lab Electrónica & Automática',
-      role: 'UI Instrumento · Cálculos',
-      stack: ['TypeScript', 'SVG', 'DC/AC', 'Digital C2'],
-      summary:
-        'Suite monocromática negro/blanco neón con Ley de Ohm, LED E12, código IEC, osciloscopio RC/RLC, complemento a 2, puertas lógicas y Full Adder.',
-      impact: 'Diseñada para uso práctico en prácticas de 1.º de Ingeniería.',
-      href: '../electronics-lab/index.html',
-    },
-    {
-      id: 'p-w5',
-      code: '05',
-      name: 'Codex de Ingeniería',
-      role: 'Contenido Técnico · UX',
-      stack: ['JS', 'TS', 'C++', 'Java', 'Python', 'GitHub'],
-      summary:
-        'Enciclopedia con 36 guías, comparador de sintaxis entre 5 lenguajes, quiz técnico con racha, roadmap y cuaderno propio.',
-      impact: 'Base personal de consulta y entrenamiento diario.',
-      href: '../code-codex/index.html',
-    },
-    {
-      id: 'p-w4',
-      code: '04',
-      name: 'Dev Workbench',
-      role: 'Utilidades de Desarrollo',
-      stack: ['JSON/TS/CSV', 'Regex', 'Web Crypto', 'WCAG'],
-      summary:
-        'Conversor JSON a TypeScript/CSV, Regex Tester anti-bucle, generador Grid/Flexbox, SHA-256, UUID y calculadora de contraste.',
-      impact: 'Reemplaza múltiples herramientas externas en un solo sitio.',
-      href: '../dev-workbench/index.html',
-    },
-    {
-      id: 'p-w3',
-      code: '03',
-      name: 'Bóveda de Ingeniería',
-      role: 'Snippets & Setup',
-      stack: ['Git', 'Terminal', 'Seguridad', 'Checklist'],
-      summary:
-        '24 patrones esenciales con trampas habituales, checklist de puesta a punto de primer PC y exportación a Markdown/JSON.',
-      impact: 'Previene errores críticos desde el primer proyecto.',
-      href: '../engineering-vault/index.html',
-    },
-  ],
+  projects: APPS.filter((a) => a.slug !== 'portfolio-cv').map((a, idx) => ({
+    id: 'app-' + a.slug,
+    code: String(idx + 1).padStart(2, '0'),
+    name: a.name,
+    role: a.category,
+    stack: [a.runtime.toUpperCase(), a.status.toUpperCase()],
+    summary: a.description,
+    impact: 'MÃ³dulo independiente MPA en apps/' + a.slug,
+    href: '../../' + a.url.replace(/^\.\//, ''),
+  })),
 };
 
 export const LANG_COLORS: Record<string, string> = {
