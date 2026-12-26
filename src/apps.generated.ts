@@ -88,6 +88,17 @@ export const APPS: AppManifest[] = [
     "accentColor": "#e06c75",
     "runtime": "react",
     "url": "./apps/portfolio-cv/index.html"
+  },
+  {
+    "name": "Spatial & Physics 3D",
+    "slug": "spatial-studio",
+    "category": "SimulaciÃ³n 3D",
+    "status": "active",
+    "description": "EstaciÃ³n 3D de ingenierÃ­a: brazo robÃ³tico 6-DOF FABRIK con Gamepad, configurador PBR con CoG, espectro FFT 3D y fÃ­sica rÃ­gida balÃ­stica.",
+    "icon": "Bot",
+    "accentColor": "#9bb55b",
+    "runtime": "react",
+    "url": "./apps/spatial-studio/index.html"
   }
 ];
 
