@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, BookOpen, Bot, Box, Cpu, Database, LayoutDashboard, Search, UserCheck, Wrench, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Bot, Box, Check, Copy, Cpu, Database, Download, LayoutDashboard, Search, Terminal, UserCheck, Wrench, X } from 'lucide-react';
 import { APPS, APP_CATEGORIES, type AppManifest } from './apps.generated';
 
 function AppIcon({ name }: { name: string }) {
@@ -25,6 +25,7 @@ export default function App() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [copiedCli, setCopiedCli] = useState(false);
   const cmdInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -108,6 +109,29 @@ export default function App() {
             })}
           </section>
         )}
+        <section className="native-card" aria-label="Software nativo descargable">
+          <div>
+            <p className="native-kicker">SOFTWARE NATIVO DE INGENIERÍA (OFFLINE // PC &amp; PORTÁTIL)</p>
+            <h2 className="native-title">ENG-CORE TITAN</h2>
+            <p className="native-desc">Estación de trabajo científica por terminal en Python puro sin dependencias externas: Routh-Hurwitz, Aberth-Ehrlich, PID Tustin (C/MATLAB), robótica DH/IK, REBT, Quine-McCluskey, VLSM, IEEE-754, TCP y SPC.</p>
+            <div className="native-metrics">
+              <div className="native-metric"><span>Suites</span><strong>6</strong></div>
+              <div className="native-metric"><span>Motores</span><strong>16</strong></div>
+              <div className="native-metric"><span>Deps</span><strong>0</strong></div>
+              <div className="native-metric"><span>Runtime</span><strong>Py 3.10+</strong></div>
+            </div>
+          </div>
+          <div className="native-right">
+            <div className="native-cmd">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Terminal size={13} /><span>python engcore.py</span></span>
+              <button type="button" className="native-copy" aria-label="Copiar comando" onClick={() => { void navigator.clipboard?.writeText("python engcore.py"); setCopiedCli(true); window.setTimeout(() => setCopiedCli(false), 1500); }}>{copiedCli ? <Check size={13} /> : <Copy size={13} />}</button>
+            </div>
+            <div className="native-actions">
+              <a className="native-btn solid" href="./downloads/engcore.py" download="engcore.py"><Download size={13} /><span>Descargar engcore.py</span></a>
+              <a className="native-btn" href="./downloads/README-ENGCORE.md" download="README-ENGCORE.md"><Download size={13} /><span>Guía &amp; .exe</span></a>
+            </div>
+          </div>
+        </section>
         <footer className="footer">
           <span>MEGAHUB MPA · AUTODESCUBRIMIENTO ACTIVO</span>
           <a href="https://github.com/ikercaralt/me" target="_blank" rel="noopener noreferrer">github.com/ikercaralt/me</a>
