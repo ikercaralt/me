@@ -79,6 +79,17 @@ export const APPS: AppManifest[] = [
     "url": "./apps/engineering-vault/index.html"
   },
   {
+    "name": "MorphoForge & A-Life 3D",
+    "slug": "morphoforge",
+    "category": "IA & Bio-Simulación",
+    "status": "active",
+    "description": "Morfogénesis 3D NCA (WebGPU/WGSL + WebGL2 fallback), WASM binario cero-basura, cirugía láser, quimeras, física MLS-MPM, MAP-Elites y motor nativo Python/C++20.",
+    "icon": "Cpu",
+    "accentColor": "#e86a33",
+    "runtime": "react",
+    "url": "./apps/morphoforge/index.html"
+  },
+  {
     "name": "CV & Portfolio",
     "slug": "portfolio-cv",
     "category": "Perfil",
