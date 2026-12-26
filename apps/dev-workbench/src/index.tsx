@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AlertCircle, Check, Copy, Download, RefreshCw } from 'lucide-react';
+import { AlertCircle, Check, Copy, Download, RefreshCw, ShieldAlert, Sparkles } from 'lucide-react';
 import { DEFAULT_JSON, HTTP_CODES, REGEX_PRESETS, TS_UTILITIES } from './data';
+import { analyzeRedos, apcaGrade, apcaLc, detectFormats, generateSchemas } from './pro';
 import {
   base64ToUtf8,
   contrast,
   copyText,
   countNodes,
   downloadFile,
-  inferType,
   makeUuid,
   parseHex,
   rgbToHsl,
@@ -18,12 +18,15 @@ import {
 } from './utils';
 import './styles.css';
 
-type ToolTab = 'json' | 'regex' | 'layout' | 'encode' | 'convert' | 'ref';
-type JsonView = 'code' | 'table' | 'ts';
+type ToolTab = 'magic' | 'json' | 'regex' | 'layout' | 'encode' | 'convert' | 'ref';
+type JsonView = 'code' | 'table' | 'ts' | 'zod';
 type LayoutMode = 'grid' | 'flex';
 
 export default function Web4Page() {
-  const [tab, setTab] = useState<ToolTab>('json');
+  const [tab, setTab] = useState<ToolTab>('magic');
+  const [magicIn, setMagicIn] = useState('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpa2VyY2FyYWx0IiwiZXhwIjoxODMwMDAwMDAwfQ.sig');
+  const [bgHex, setBgHex] = useState('#0e1116');
+  const [reTimed, setReTimed] = useState<{ matches: { index: number; text: string; groups: string[] }[]; error: string | null; ms: number }>({ matches: [], error: null, ms: 0 });
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const [jsonInput, setJsonInput] = useState(DEFAULT_JSON);
@@ -76,10 +79,8 @@ export default function Web4Page() {
         parsed.length > 0 &&
         parsed.every((item) => typeof item === 'object' && item !== null && !Array.isArray(item));
       const rows = isObjectArray ? (parsed as Record<string, unknown>[]) : [];
-      const tsCode = Array.isArray(parsed)
-        ? 'export type Root = ' + inferType(parsed) + ';'
-        : 'export interface Root ' + inferType(parsed);
-      return { ok: true as const, parsed, pretty, bytes, nodes, rows, tsCode };
+      const schemas = generateSchemas(parsed);
+      return { ok: true as const, parsed, pretty, bytes, nodes, rows, tsCode: schemas.ts, zodCode: schemas.zod };
     } catch (err) {
       return {
         ok: false as const,
@@ -101,45 +102,16 @@ export default function Web4Page() {
   }, [jsonState, tableFilter]);
 
   const regexResult = useMemo(() => {
-    if (!pattern) {
-      return {
-        error: null as string | null,
-        matches: [] as RegExpExecArray[],
-        nodes: [regexSample] as ReactNode[],
-      };
-    }
-    try {
-      const safeFlags = flags.includes('g') ? flags : flags + 'g';
-      const re = new RegExp(pattern, safeFlags);
-      const matches: RegExpExecArray[] = [];
-      let m: RegExpExecArray | null;
-      let guard = 0;
-      while ((m = re.exec(regexSample)) !== null && guard < 200) {
-        matches.push(m);
-        if (m[0].length === 0) re.lastIndex++;
-        guard++;
-      }
-      const nodes: ReactNode[] = [];
-      let cursor = 0;
-      matches.forEach((item, idx) => {
-        if (item.index > cursor) nodes.push(regexSample.slice(cursor, item.index));
-        nodes.push(
-          <mark key={idx} className="web4-mark">
-            {item[0]}
-          </mark>
-        );
-        cursor = item.index + item[0].length;
-      });
-      if (cursor < regexSample.length) nodes.push(regexSample.slice(cursor));
-      return { error: null, matches, nodes };
-    } catch (err) {
-      return {
-        error: err instanceof Error ? err.message : 'Expresión inválida',
-        matches: [],
-        nodes: [regexSample],
-      };
-    }
-  }, [flags, pattern, regexSample]);
+    if (reTimed.error) return { error: reTimed.error, matches: [] as (string[] & { index: number })[], nodes: [regexSample] as ReactNode[] };
+    const nodes: ReactNode[] = []; let cursor = 0;
+    reTimed.matches.forEach((item, idx) => {
+      if (item.index > cursor) nodes.push(regexSample.slice(cursor, item.index));
+      nodes.push(<mark key={idx} className="web4-mark">{item.text}</mark>);
+      cursor = item.index + item.text.length;
+    });
+    if (cursor < regexSample.length) nodes.push(regexSample.slice(cursor));
+    return { error: null as string | null, matches: reTimed.matches.map((m) => Object.assign([m.text, ...m.groups], { index: m.index })), nodes };
+  }, [reTimed, regexSample]);
 
   const layoutCss = useMemo(() => {
     if (layoutMode === 'grid') {
@@ -207,7 +179,25 @@ export default function Web4Page() {
   const remVal = basePx > 0 ? (pxVal / basePx).toFixed(4) : '0';
   const vwVal = vwWidth > 0 ? ((pxVal / vwWidth) * 100).toFixed(3) : '0';
 
-  const toggleFlag = (f: string) => {
+  const detections = useMemo(() => detectFormats(magicIn), [magicIn]);
+const redos = useMemo(() => analyzeRedos(pattern), [pattern]);
+useEffect(() => {
+  if (tab !== 'regex' || !pattern) return;
+  const wSrc = "self.onmessage=function(ev){var t0=performance.now();try{var f=ev.data.flags.indexOf('g')>=0?ev.data.flags:ev.data.flags+'g';var r=new RegExp(ev.data.pattern,f);var out=[],m,g=0;while((m=r.exec(ev.data.text))!==null&&g<200){out.push({index:m.index,text:m[0],groups:m.slice(1)});if(m[0].length===0)r.lastIndex++;g++;}self.postMessage({ok:true,matches:out,ms:performance.now()-t0});}catch(e){self.postMessage({ok:false,error:String(e&&e.message||e),ms:performance.now()-t0});}}";
+  let w: Worker | null = null; let u = ""; let done = false;
+  try { u = URL.createObjectURL(new Blob([wSrc], { type: "text/javascript" })); w = new Worker(u); } catch { return; }
+  const tm = window.setTimeout(() => { if (!done && w) { done = true; w.terminate(); setReTimed({ matches: [], error: "Timeout 250ms: posible ReDoS neutralizado.", ms: 250 }); } }, 250);
+  w.onmessage = (ev: MessageEvent<{ ok: boolean; matches?: { index: number; text: string; groups: string[] }[]; error?: string; ms: number }>) => {
+    if (done) return; done = true; window.clearTimeout(tm);
+    setReTimed(ev.data.ok ? { matches: ev.data.matches ?? [], error: null, ms: ev.data.ms } : { matches: [], error: ev.data.error ?? "InvÃ¡lida", ms: ev.data.ms });
+    w?.terminate();
+  };
+  w.postMessage({ pattern, flags, text: regexSample });
+  return () => { done = true; window.clearTimeout(tm); w?.terminate(); if (u) URL.revokeObjectURL(u); };
+}, [flags, pattern, regexSample, tab]);
+const bgRgb = parseHex(bgHex);
+const apcaVal = rgb && bgRgb ? apcaLc(rgb, bgRgb) : null;
+const toggleFlag = (f: string) => {
     setFlags((prev) => (prev.includes(f) ? prev.replace(f, '') : prev + f));
   };
 
@@ -223,7 +213,8 @@ export default function Web4Page() {
       <nav className="web4-tabs" aria-label="Herramientas">
         {(
           [
-            ['json', 'JSON / TS / CSV'],
+            ['magic', 'Auto-Detect'],
+            ['json', 'JSON / TS / Zod'],
             ['regex', 'Regex Tester'],
             ['layout', 'Grid / Flexbox'],
             ['encode', 'Base64 / Hash / UUID'],
@@ -241,7 +232,31 @@ export default function Web4Page() {
         ))}
       </nav>
 
-      {tab === 'json' && (
+      {tab === 'magic' && (
+  <div className="web4-split">
+    <div className="web4-pane">
+      <div className="web4-pane-head"><span><Sparkles size={11} style={{ marginRight: 5 }} />Auto-Detect (JWT / JSON / Hex / Base64 / Epoch / URL)</span></div>
+      <textarea className="web4-textarea" value={magicIn} onChange={(e) => setMagicIn(e.target.value)} spellCheck={false} />
+      <div className="web4-btn-group">
+        <button type="button" className="web4-btn" onClick={() => setMagicIn("4d45474148554220332e30")}>Hex</button>
+        <button type="button" className="web4-btn" onClick={() => setMagicIn(String(Math.floor(Date.now() / 1000)))}>Epoch</button>
+        <button type="button" className="web4-btn" onClick={() => setMagicIn(utf8ToBase64("Hola MEGAHUB"))}>Base64</button>
+      </div>
+    </div>
+    <div className="web4-pane">
+      <div className="web4-pane-head"><span>Detectados ({detections.length})</span></div>
+      {detections.length === 0 ? <div className="web4-error">Formato no reconocido.</div> : detections.map((d) => (
+        <div key={d.kind} style={{ border: "1px solid var(--border-default)", padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><strong className="mono" style={{ fontSize: 11, color: "var(--accent-teal)" }}>{d.kind} Â· {d.conf}</strong><button type="button" className="web4-btn" style={{ height: 24 }} onClick={() => handleCopy(d.kind, d.output)}><Copy size={10} /></button></div>
+          <span className="mono" style={{ fontSize: 10, color: "var(--text-muted)" }}>{d.summary}</span>
+          {d.warning && <div className="web4-error"><ShieldAlert size={12} /><span>{d.warning}</span></div>}
+          <pre className="web4-ref-code">{d.output}</pre>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+{tab === 'json' && (
         <>
           <div className="web4-toolbar">
             <div className="web4-btn-group">
@@ -354,7 +369,13 @@ export default function Web4Page() {
                     className={'web4-btn' + (jsonView === 'ts' ? ' active' : '')}
                     onClick={() => setJsonView('ts')}
                   >
-                    TypeScript
+                    TS
+                  </button>
+                  <button
+                    className={'web4-btn' + (jsonView === 'zod' ? ' active' : '')}
+                    onClick={() => setJsonView('zod')}
+                  >
+                    Zod
                   </button>
                   <button
                     className={'web4-btn' + (jsonView === 'table' ? ' active' : '')}
@@ -367,7 +388,7 @@ export default function Web4Page() {
                   <button
                     className="web4-btn"
                     onClick={() =>
-                      handleCopy('json-out', jsonView === 'ts' ? jsonState.tsCode : jsonState.pretty)
+                      handleCopy('json-out', jsonView === 'zod' ? jsonState.zodCode : jsonView === 'ts' ? jsonState.tsCode : jsonState.pretty)
                     }
                   >
                     {copiedId === 'json-out' ? <Check size={11} /> : <Copy size={11} />}
@@ -378,6 +399,7 @@ export default function Web4Page() {
 
               {jsonState.ok && jsonView === 'code' && <pre className="web4-pre">{jsonState.pretty}</pre>}
               {jsonState.ok && jsonView === 'ts' && <pre className="web4-pre">{jsonState.tsCode}</pre>}
+              {jsonState.ok && jsonView === 'zod' && <pre className="web4-pre">{jsonState.zodCode}</pre>}
               {jsonState.ok && jsonView === 'table' &&
                 (jsonState.rows.length === 0 ? (
                   <div className="web4-error">La vista de tabla requiere un array de objetos.</div>
@@ -456,6 +478,7 @@ export default function Web4Page() {
                   ))}
                 </div>
               </div>
+              <div className="web4-error" style={{ color: redos.risk === 'high' ? 'var(--accent-coral)' : 'var(--text-secondary)' }}><ShieldAlert size={12} /><span>{redos.reason}</span></div>
               <div className="web4-error" style={{ color: 'var(--text-secondary)' }}>{regexNote}</div>
               <label className="web4-label" htmlFor="w4-re-sample">Texto de prueba</label>
               <textarea
@@ -468,7 +491,7 @@ export default function Web4Page() {
 
             <div className="web4-pane">
               <div className="web4-pane-head">
-                <span>Coincidencias ({regexResult.matches.length})</span>
+                <span>Worker: {reTimed.ms.toFixed(2)} ms Â· ReDoS: {redos.risk.toUpperCase()} Â· {regexResult.matches.length} hits</span>
                 <button
                   className="web4-btn"
                   onClick={() => handleCopy('regex', '/' + pattern + '/' + flags)}
@@ -733,8 +756,9 @@ export default function Web4Page() {
               value={hexInput}
               onChange={(e) => setHexInput(e.target.value)}
               placeholder="#ededed"
-              aria-label="Color hexadecimal"
+              aria-label="Color texto"
             />
+            <input className="web4-input mono" value={bgHex} onChange={(e) => setBgHex(e.target.value)} aria-label="Color fondo" />
             {rgb && hsl ? (
               <>
                 <div className="web4-swatch" style={{ background: hexInput }} />
@@ -744,6 +768,7 @@ export default function Web4Page() {
                     'HSL: hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%)',
                     'Contraste vs #090909: ' + contrast(rgb, [9, 9, 9]) + ':1',
                     'Contraste vs #f2f2f2: ' + contrast(rgb, [242, 242, 242]) + ':1',
+                    apcaVal !== null ? 'APCA (WCAG 3.0) vs ' + bgHex + ': Lc ' + apcaVal.toFixed(1) + ' (' + apcaGrade(apcaVal) + ')' : '',
                   ].join('\n')}
                 </div>
               </>

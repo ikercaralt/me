@@ -56,7 +56,7 @@ function readProfile(): CvProfile {
       ...parsed,
       skills: Array.isArray(parsed.skills) ? parsed.skills : DEFAULT_PROFILE.skills,
       timeline: Array.isArray(parsed.timeline) ? parsed.timeline : DEFAULT_PROFILE.timeline,
-      projects: Array.isArray(parsed.projects) ? parsed.projects : DEFAULT_PROFILE.projects,
+      projects: DEFAULT_PROFILE.projects,
       languagesSpoken: Array.isArray(parsed.languagesSpoken)
         ? parsed.languagesSpoken
         : DEFAULT_PROFILE.languagesSpoken,
