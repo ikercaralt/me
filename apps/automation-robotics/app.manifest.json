@@ -1,0 +1,10 @@
+{
+  "name": "Lab Automática & Robótica",
+  "slug": "automation-robotics",
+  "category": "Laboratorio",
+  "status": "active",
+  "description": "Simuladores con anclajes directos (#pid, #cinematica, #scada, #vision, #senales): PID, Three.js 3D, SCADA, Visión y FFT.",
+  "icon": "Bot",
+  "accentColor": "#9bb55b",
+  "runtime": "static"
+}

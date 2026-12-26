@@ -1,0 +1,10 @@
+{
+  "name": "Bóveda de Ingeniería",
+  "slug": "engineering-vault",
+  "category": "Editorial",
+  "status": "active",
+  "description": "24 snippets de Git, Terminal, CSS, TS/React, VS Code y Seguridad con trampas típicas y checklist de PC.",
+  "icon": "Database",
+  "accentColor": "#5d98e8",
+  "runtime": "react"
+}

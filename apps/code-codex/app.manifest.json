@@ -1,0 +1,10 @@
+{
+  "name": "Codex de Ingeniería",
+  "slug": "code-codex",
+  "category": "Programación",
+  "status": "active",
+  "description": "36 guías de JS, TS, C++, Java, Python y GitHub, comparador 5x, quiz con racha, roadmap y cuaderno.",
+  "icon": "BookOpen",
+  "accentColor": "#e4b04a",
+  "runtime": "react"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "CV & Portfolio",
+  "slug": "portfolio-cv",
+  "category": "Perfil",
+  "status": "active",
+  "description": "Currículum interactivo de Iker Caralt con GitHub en vivo, score 0-100, radar 6 ejes e impresión PDF A4.",
+  "icon": "UserCheck",
+  "accentColor": "#e06c75",
+  "runtime": "react"
+}

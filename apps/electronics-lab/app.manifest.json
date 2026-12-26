@@ -1,0 +1,10 @@
+{
+  "name": "Lab Electrónica & Automática",
+  "slug": "electronics-lab",
+  "category": "Laboratorio",
+  "status": "active",
+  "description": "Suite negro y blanco neón: Ley de Ohm, LED E12, IEC, osciloscopio RC/RLC, C2, Boole, Adder y Arduino.",
+  "icon": "Cpu",
+  "accentColor": "#ffffff",
+  "runtime": "react"
+}

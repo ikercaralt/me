@@ -1,28 +1,19 @@
 {
   "name": "me",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "scaffold": "node scripts/scaffold.mjs",
-    "sync": "node scripts/sync-registry.mjs",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node scripts/copy-static.mjs"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ikercaralt/me.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/ikercaralt/me/issues"
-  },
-  "homepage": "https://github.com/ikercaralt/me#readme",
+  "version": "3.0.0",
   "private": true,
+  "description": "Multi-Page App (MPA) engineering suite launcher deployed on GitHub Pages",
+  "type": "module",
+  "scripts": {
+    "discover": "node scripts/discover.mjs",
+    "predev": "npm run discover",
+    "dev": "vite",
+    "prebuild": "npm run discover",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "new-app": "node scripts/hub-cli.mjs"
+  },
   "dependencies": {
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
@@ -34,5 +25,8 @@
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

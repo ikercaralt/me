@@ -1,0 +1,10 @@
+{
+  "name": "Panel Central",
+  "slug": "command-center",
+  "category": "Sistemas",
+  "status": "active",
+  "description": "Centro operativo con reloj suizo, accesos directos, tareas con prioridades, temporizador Focus y notas.",
+  "icon": "LayoutDashboard",
+  "accentColor": "#e86a33",
+  "runtime": "react"
+}

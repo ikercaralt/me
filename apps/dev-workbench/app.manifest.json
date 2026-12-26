@@ -1,0 +1,10 @@
+{
+  "name": "Dev Workbench",
+  "slug": "dev-workbench",
+  "category": "Herramientas",
+  "status": "active",
+  "description": "JSON a TypeScript/CSV, Regex Tester, Grid/Flex Lab, Base64/SHA-256/UUID, unidades CSS/WCAG y HTTP.",
+  "icon": "Wrench",
+  "accentColor": "#35b59a",
+  "runtime": "react"
+}

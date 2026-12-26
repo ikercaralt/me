@@ -1,0 +1,9 @@
+.mpa-topbar { position: sticky; top: 0; z-index: 50; height: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; background: #13171e; border-bottom: 1px solid #2d3543; }
+.mpa-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #a7b0be; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.mpa-back:hover { color: #eceae3; }
+.mpa-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: #eceae3; }
+.mpa-dot { width: 8px; height: 8px; border-radius: 1px; background: #e86a33; }
+.mpa-cat { color: #0e1116; background: #e86a33; padding: 2px 7px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+body { background: var(--bg-base); }
+.mpa-main { min-height: calc(100vh - var(--topbar-height)); display: flex; flex-direction: column; }
+@media print { .mpa-topbar { display: none !important; } .mpa-main { min-height: 0; } }

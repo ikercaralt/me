@@ -2,21 +2,29 @@
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "allowJs": false,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "strict": true,
-    "forceConsistentCasingInFileNames": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
-    "moduleResolution": "Bundler",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "types": ["vite/client"],
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": [
+      "vite/client"
+    ]
   },
-  "include": ["src", "web1/src", "web2/src", "web3/src", "web4/src", "web5/src", "web6/src", "web7/src", "web8/src", "web9/src", "web10/src", "web11/src", "web12/src", "web13/src", "web14/src", "web15/src", "web16/src", "web17/src", "web18/src", "web19/src", "web20/src", "web21/src", "web22/src", "web23/src", "web24/src", "web25/src", "web26/src", "web27/src", "web28/src", "web29/src", "web30/src", "web31/src", "web32/src", "web33/src", "web34/src", "web35/src", "web36/src", "web37/src", "web38/src", "web39/src", "web40/src"],
-  "exclude": ["dist", "node_modules"]
+  "include": [
+    "src",
+    "apps/*/src"
+  ]
 }
