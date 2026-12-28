@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 20
       - if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - run: npm install --no-audit --no-fund
       - run: npm run discover
       - run: npm run typecheck
